@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bebras Tangible: desafíos y audios accesibles</title>
+<meta name="claude:search" content="Recurso accesible de Bebras Tangible, un kit de desafíos de pensamiento computacional para resolver con las manos. Se maneja solo con el teclado, sin mouse: un menú que se recorre con flechas, Enter y Escape lleva a la ayuda, los audios de introducción y los diez desafíos, cada uno con audio para armar el tablero, audio del desafío y texto en macrotipo con la imagen del tablero. Tiene voz guía que dice cada opción.">
+<meta name="description" content="Recurso accesible de Bebras Tangible para estudiantes ciegos y de baja visión y sus docentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>/* Tamaños: el texto se agranda hasta 200 % (WCAG 1.4.4). Solo cuatro tamaños de letra en todo el recurso:
+   --t1 texto (también botones, tablas y macrotipo) · --t2 subtítulos · --t3 títulos de sección · --t4 título principal */
+html{font-size:112.5%}
+html.t1{font-size:140.6%}html.t2{font-size:168.75%}html.t3{font-size:196.9%}html.t4{font-size:225%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+.bt{
+  --t1:1.6rem;--t2:1.9rem;--t3:2.3rem;--t4:3.2rem;
+  --fondo:#FBF6EC;--papel:#FFFFFF;--tinta:#1B1A17;--suave:#3D3A33;--linea:#2B2A26;
+  --acento:#0A4D68;--acento-txt:#FFFFFF;--borde-suave:#BFB39E;--lleno:#F3E9D6;
+  --foco:rgb(0 99 93);--foco-sombra:rgba(0,99,93,.75);--barra:#1B1A17;--barra-txt:#FFFFFF;
+  background:var(--fondo);color:var(--tinta);min-height:100vh;
+  font-family:"Atkinson Hyperlegible",Verdana,"Segoe UI",Arial,sans-serif;
+  font-size:var(--t1);line-height:1.55;
+}
+.bt.alto{--fondo:#000;--papel:#000;--tinta:#FFF;--suave:#FFF;--linea:#FFF;--acento:#FFE14D;--acento-txt:#000;--borde-suave:#FFF;--lleno:#1A1A1A;
+  --foco:#FFE14D;--foco-sombra:rgba(255,225,77,.8);--barra:#FFE14D;--barra-txt:#000}
+.bt .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(100%);white-space:nowrap;border:0}
+.bt button,.bt summary,.bt kbd,.bt a{font:inherit;font-size:var(--t1)}
+.bt button{cursor:pointer}
+
+/* Foco visible, según el Protocolo de Accesibilidad Web de Ceibal (2.4.7) */
+.bt :focus{outline:none}
+.bt :focus-visible{outline:3px solid var(--foco);outline-offset:3px;border-radius:10px;box-shadow:0 0 10px 0 var(--foco-sombra)}
+.bt [tabindex="-1"]:focus-visible{outline:3px dashed var(--foco);box-shadow:none}
+
+.bt .cabecera{max-width:72rem;margin:0 auto;padding:1.25rem clamp(1rem,4vw,2.5rem) .75rem}
+.bt h1{margin:0;font-size:var(--t4);line-height:1.1}
+
+/* Menú en árbol: flechas arriba/abajo, Enter entra, Escape sale */
+.bt .disposicion{max-width:72rem;margin:0 auto;padding:.5rem clamp(1rem,4vw,2.5rem) 3rem;display:grid;grid-template-columns:minmax(18rem,26rem) minmax(0,1fr);gap:2rem;align-items:start}
+.bt [role="tree"],.bt [role="group"]{list-style:none;margin:0;padding:0}
+.bt [role="tree"]{display:flex;flex-direction:column;gap:.5rem}
+.bt [role="group"]{display:flex;flex-direction:column;gap:.4rem;margin:.4rem 0 .2rem 1.1rem;padding-left:.9rem;border-left:4px solid var(--borde-suave)}
+.bt [role="treeitem"]{outline:none;margin:0}
+.bt [role="treeitem"][aria-expanded="false"]>[role="group"]{display:none}
+.bt .ti-label{display:flex;align-items:center;gap:.6rem;background:var(--papel);color:var(--tinta);border:3px solid var(--linea);border-radius:.6rem;padding:.6rem .9rem;min-height:56px;cursor:pointer;line-height:1.25}
+.bt [role="tree"]>[role="treeitem"]>.ti-label{font-weight:700}
+.bt [aria-expanded]>.ti-label::before{content:"";flex:none;width:.6em;height:.6em;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg);margin-right:.15em}
+.bt [aria-expanded="true"]>.ti-label::before{transform:rotate(45deg) translate(-.1em,-.1em)}
+.bt [aria-expanded="true"]>.ti-label{background:var(--lleno)}
+.bt [aria-current="true"]>.ti-label{background:var(--acento);color:var(--acento-txt);border-color:var(--acento)}
+.bt [role="treeitem"]:focus-visible>.ti-label,.bt [role="treeitem"].con-foco>.ti-label{outline:3px solid var(--foco);outline-offset:3px;box-shadow:0 0 10px 0 var(--foco-sombra)}
+.bt [role="treeitem"][aria-disabled="true"]>.ti-label{opacity:.65}
+.bt .ti-label:hover{text-decoration:underline}
+.bt .contenido{min-width:0}
+.bt .contenido>h2{margin-top:0}
+.bt .texto-bloque{background:var(--papel);border:3px solid var(--linea);border-radius:.8rem;padding:1rem 1.2rem;max-width:50rem}
+.bt .texto-bloque ul{margin:0}
+html.t1 .bt .disposicion,html.t2 .bt .disposicion,html.t3 .bt .disposicion,html.t4 .bt .disposicion{grid-template-columns:1fr}
+@media (max-width:56rem){.bt .disposicion{grid-template-columns:1fr}}
+/* Contenido */
+.bt .panel>*:not(.desafios-layout){max-width:50rem}
+.bt.js [role="tabpanel"][hidden]{display:none}
+.bt:not(.js) .panel,.bt:not(.js) .desafio{border-bottom:3px solid var(--linea);padding-bottom:2rem;margin-bottom:2rem}
+.bt h2{font-size:var(--t3);line-height:1.2;margin:0 0 1rem}
+.bt h3,.bt h4,.bt h5{font-size:var(--t2);line-height:1.3;margin:2rem 0 .6rem}
+.bt p{margin:0 0 .6rem}
+.bt ul,.bt ol{padding-left:1.6em;margin:0 0 1rem}
+.bt li{margin:.35rem 0}
+.bt kbd{font-family:inherit;font-weight:700;border:2px solid var(--linea);border-bottom-width:3px;border-radius:.3rem;padding:0 .35rem;background:var(--papel);white-space:nowrap}
+.bt .siguiente{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.6rem}
+.bt .siguiente button{background:var(--papel);color:var(--tinta);border:3px solid var(--linea);border-radius:.5rem;padding:.7rem 1.1rem;min-height:52px;font-weight:700;text-align:left}
+
+/* Desafíos */
+.bt .desafios-layout{display:grid;grid-template-columns:minmax(15rem,19rem) minmax(0,1fr);gap:2rem;margin-top:1rem}
+.bt .desafios-lista{border-right:2px solid var(--borde-suave);padding-right:1rem}
+.bt .desafios-contenido{min-width:0;max-width:50rem}
+.bt .desafio h3{margin-top:0}
+
+/* Video */
+.bt .video{margin:1rem 0 .5rem}
+.bt .video video{width:100%;height:auto;display:block;border:3px solid var(--linea);border-radius:.6rem;background:#000}
+.bt .video figcaption{margin-top:.5rem}
+
+/* Reproductor */
+.bt .player{background:var(--papel);border:3px solid var(--linea);border-radius:.8rem;padding:1rem 1.1rem 1.1rem;margin:1rem 0}
+.bt .player-nombre{font-weight:700;margin:0 0 .6rem}
+.bt .dur{font-weight:400}
+.bt .nativo{width:100%}
+.bt.js .nativo{display:none}
+.bt .controles{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem}
+.bt .controles button{background:var(--papel);color:var(--tinta);border:2px solid var(--linea);border-radius:.5rem;padding:.55rem .85rem;min-height:52px;font-weight:700}
+.bt .controles button.play{background:var(--acento);color:var(--acento-txt);border-color:var(--acento);min-width:9rem}
+.bt .posicion{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.bt .barra{flex:1 1 12rem;height:26px;border:2px solid var(--linea);border-radius:13px;background:var(--fondo);position:relative;cursor:pointer;overflow:hidden}
+.bt .barra-relleno{position:absolute;inset:0 auto 0 0;width:0;background:var(--acento)}
+.bt .tiempo{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.bt .error{margin:.6rem 0 0;font-weight:700}
+.bt details{margin-top:.9rem}
+.bt summary{cursor:pointer;font-weight:700;padding:.5rem .25rem;min-height:48px;text-decoration:underline;text-underline-offset:.2em}
+.bt .texto-cuerpo{padding:.5rem .25rem 0;border-top:2px solid var(--borde-suave);margin-top:.4rem}
+
+/* Leer el desafío: macrotipo (mismo tamaño que el texto; se agranda con «Letra más grande») */
+.bt .macrotipo{background:var(--papel);color:var(--tinta);border:4px solid var(--linea);border-radius:.8rem;padding:1.1rem 1.3rem;margin:1rem 0;
+  line-height:1.6;word-spacing:.08em;max-width:none!important}
+.bt.alto .macrotipo{color:#FFE14D;border-color:#FFE14D}
+.bt .macrotipo p,.bt .macrotipo li{margin:0 0 .7rem}
+.bt .macrotipo h5{margin:1.2rem 0 .5rem}
+.bt .macrotipo h5:first-of-type{margin-top:.2rem}
+.bt .macro-titulo{font-weight:700;border-bottom:3px solid currentColor;padding-bottom:.4rem}
+.bt .pregunta{font-weight:700}
+.bt .filas{list-style:none;padding-left:0!important}
+
+/* Imagen del tablero */
+.bt .tablero-marco{overflow-x:auto;margin:.75rem 0 1rem;max-width:none!important}
+.bt .tablero-grande{width:100%;min-width:48rem;table-layout:fixed;border-collapse:collapse;background:#FFF;color:#000;border:6px solid #000}
+.bt.alto .tablero-grande{background:#000;color:#FFE14D;border-color:#FFE14D}
+.bt .tablero-grande caption{caption-side:top;text-align:left;color:var(--tinta);padding-bottom:.5rem}
+.bt .tablero-grande th,.bt .tablero-grande td{border:4px solid currentColor;text-align:center;vertical-align:middle;padding:.25rem}
+.bt .tablero-grande thead th,.bt .tablero-grande tbody th{font-weight:700;background:#F0F0F0}
+.bt.alto .tablero-grande thead th,.bt.alto .tablero-grande tbody th{background:#000}
+.bt .tablero-grande tbody th{width:3.4rem}
+.bt .tablero-grande thead th{height:3rem}
+.bt .tablero-grande td{height:7.5rem}
+.bt .tablero-grande td.vacio{background:#D9D9D9}
+.bt.alto .tablero-grande td.vacio{background:#333}
+.bt .tablero-grande svg{display:block;width:55%;max-width:4.5rem;height:auto;margin:0 auto .2rem}
+.bt .tablero-grande .esquina svg{width:50%;max-width:2.5rem}
+.bt .tablero-grande .nom{display:block;font-weight:700;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+.bt details.docentes{border:2px dashed var(--borde-suave);border-radius:.6rem;padding:.25rem .75rem;margin-top:1.5rem}
+
+@media (max-width:48rem){
+  .bt .desafios-layout{grid-template-columns:1fr;gap:1rem}
+  .bt .desafios-lista{border-right:0;border-bottom:2px solid var(--borde-suave);padding:0 0 1rem}
+}
+@media (prefers-reduced-motion:reduce){.bt *{transition:none!important;animation:none!important}}
+@media (forced-colors:active){
+  .bt [role="tab"][aria-selected="true"]{border:4px solid Highlight}
+  .bt .barra-relleno{background:Highlight}
+  .bt .tablero-grande td.vacio{background:Canvas}
+}
+.bt .boton-simple{background:var(--papel);color:var(--tinta);border:3px solid var(--linea);border-radius:.5rem;padding:.6rem 1rem;min-height:52px;font-weight:700}
+.bt .barra-acc [aria-disabled="true"]{opacity:.65}
+.bt main{min-width:0}
+.bt .tablero-marco{position:relative}
+
+/* El cursor en el título se ve siempre, aunque el foco llegue por programa */
+.bt #titulo{display:inline-block;padding:.2rem .6rem;border-radius:10px;scroll-margin-top:1rem}
+.bt #titulo:focus{outline:4px solid var(--foco)!important;outline-offset:4px;box-shadow:0 0 12px 2px var(--foco-sombra)!important;background:var(--papel)}
+.bt [role="treeitem"]:focus>.ti-label{outline:3px solid var(--foco);outline-offset:3px;box-shadow:0 0 10px 0 var(--foco-sombra)}
+
+/* Imagen del tablero de la guía docente */
+.bt .imagen-tablero{margin:1.25rem 0 0;max-width:34rem}
+.bt .imagen-tablero img{display:block;width:100%;height:auto;border:4px solid var(--linea);border-radius:.8rem;background:#fff}
+.bt .imagen-tablero img:focus{outline:4px solid var(--foco);outline-offset:4px;box-shadow:0 0 12px 2px var(--foco-sombra)}
+
+/* Portada: los castores de la guía, en grande, debajo del menú (solo cuando no hay nada abierto) */
+.bt.inicio .disposicion{grid-template-columns:1fr}
+.bt .portada{margin:0;max-width:30rem}
+.bt:not(.inicio) .portada{display:none}
+.bt .portada img{display:block;width:100%;height:auto}
+.bt .portada img:focus{outline:4px solid var(--foco);outline-offset:6px;border-radius:12px;box-shadow:0 0 12px 2px var(--foco-sombra)}
+.bt.inicio .menu{max-width:44rem}
+
+/* Todo más grande y centrado en la pantalla */
+.bt .cabecera{max-width:none;text-align:center;padding:1.5rem 1rem 1rem}
+.bt #titulo{cursor:pointer}
+.bt .disposicion{max-width:92rem;grid-template-columns:minmax(20rem,30rem) minmax(0,1fr)}
+.bt.inicio .disposicion{grid-template-columns:minmax(0,40rem);justify-content:center}
+.bt.inicio .menu{max-width:none;margin:0 auto;width:100%}
+.bt .ti-label{min-height:72px;padding:.8rem 1.1rem;border-width:4px}
+.bt .controles button{min-height:64px;padding:.7rem 1.1rem}
+.bt .portada{max-width:none;display:flex;justify-content:center;margin-top:1rem}
+.bt .portada img{width:min(100%,40rem)}
+.bt.inicio .disposicion{gap:.5rem}
+.bt .portada{margin-top:0}
+@media (max-width:64rem){.bt .disposicion,.bt.inicio .disposicion{grid-template-columns:minmax(0,1fr)}}
+html.t1 .bt .disposicion,html.t2 .bt .disposicion,html.t3 .bt .disposicion,html.t4 .bt .disposicion{grid-template-columns:minmax(0,1fr)}
+/* Título alineado a la izquierda, en el mismo borde que el menú */
+.bt .cabecera{text-align:left;max-width:92rem;margin:0 auto;padding:1.5rem clamp(1rem,4vw,2.5rem) .75rem}
+.bt.inicio .cabecera{max-width:calc(40rem + 2 * clamp(1rem,4vw,2.5rem))}
+.bt #titulo{margin-left:-.6rem}
+/* Solo teclado: el mouse no hace nada */
+.bt,.bt *{pointer-events:none!important;cursor:default!important;-webkit-user-select:none;user-select:none}
+.bt .ti-label:hover{text-decoration:none}
+/* Todo alineado a la izquierda; botones de ancho completo y letra más grande */
+html .bt .cabecera,html .bt.inicio .cabecera{max-width:none!important;margin:0!important;text-align:left}
+html .bt .disposicion,html .bt.inicio .disposicion{max-width:none!important;margin:0!important;grid-template-columns:minmax(0,1fr)!important;justify-content:stretch!important;justify-items:stretch}
+html .bt .menu,html .bt.inicio .menu{width:100%;max-width:none!important;margin:0!important}
+.bt [role="tree"],.bt [role="group"]{align-items:stretch;width:100%}
+.bt [role="group"]{margin-left:0}
+.bt .ti-label{display:flex;width:100%;font-size:var(--t2);min-height:80px;justify-content:flex-start;text-align:left}
+.bt .controles{flex-direction:column;align-items:stretch}
+.bt .controles button,.bt .controles button.play,.bt .siguiente button,.bt .boton-simple{width:100%;min-width:0;font-size:var(--t2);min-height:80px;text-align:left}
+.bt summary{font-size:var(--t2);text-align:left}
+.bt .portada{justify-content:flex-start}
+.bt .portada img{margin:0}
+/* Botones más grandes */
+.bt .ti-label,.bt .controles button,.bt .controles button.play,.bt .siguiente button,.bt .boton-simple{font-size:var(--t3);min-height:120px;padding:1rem 1.5rem}
+.bt summary{font-size:var(--t3);min-height:90px}
+/* Dai, a continuación del título y del mismo tamaño */
+html .bt .cabecera,html .bt.inicio .cabecera{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.bt .cabecera .logo-dai{display:block;height:calc(var(--t4)*1.3);width:auto;margin:0}
+/* Los cuadros que se abren ocupan todo el ancho */
+html .bt .contenido,html .bt .contenido>*,html .bt .panel>*,.bt .texto-bloque,.bt .player,.bt .macrotipo,.bt .tablero-marco,.bt .imagen-tablero,.bt details.docentes,.bt .video,.bt .desafios-contenido{max-width:none!important;width:100%}
+.bt .imagen-tablero img{width:100%}
+/* Imágenes de los desafíos: tamaño normal; Enter las agranda, Escape las devuelve */
+html .bt .contenido .imagen-tablero:not(.grande){max-width:34rem!important;width:100%}
+.bt .imagen-tablero.grande{position:fixed!important;inset:0;z-index:1000;margin:0;width:100vw!important;height:100vh;max-width:none!important;display:flex;align-items:center;justify-content:center;background:var(--fondo);padding:1rem}
+.bt .imagen-tablero.grande img{width:100%;height:100%;object-fit:contain}
+/* Dai con la lámpara, al final de la página, del mismo ancho que los botones */
+.bt .dai-final{margin:0;padding:0 clamp(1rem,4vw,2.5rem) 3rem}
+.bt .dai-final img{display:block;width:100%;height:auto;border-radius:.6rem}
+/* Sin la flecha antes del nombre de los botones que se abren */
+.bt [aria-expanded]>.ti-label::before,.bt [aria-expanded="true"]>.ti-label::before{content:none!important;display:none!important}
+/* Cada pantalla entra sin desplazarse: menú a la izquierda, contenido a la derecha; los dos se achican para caber */
+/* Con un contenido abierto se ve solo ese contenido; Escape vuelve al menú */
+html body .bt:not(.inicio) .disposicion{grid-template-columns:minmax(0,1fr)!important}
+.bt:not(.inicio) .menu{display:none}
+/* Dentro de una sección no se ve el título «Bebras Tangible»: el título es el de la sección */
+.bt:not(.inicio) .cabecera{display:none}
+html body .bt:not(.inicio) .disposicion{padding-top:1.5rem}
+html body .bt .disposicion{padding-bottom:1rem}
+.bt .tablero-marco{overflow:visible}
+.bt .tablero-grande{min-width:0}
+/* Lupa junto al título de cada contenido */
+.bt .titulo-lupa{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem;margin:0 0 1rem}
+.bt .titulo-lupa h2,.bt .titulo-lupa h3{margin:0;flex:1 1 auto;min-width:0}
+/* Tres niveles de ampliación (tecla A) */
+.bt .ampliado{--amp:2.3rem}
+.bt .ampliado.nivel-2{--amp:3rem}
+.bt .ampliado.nivel-3{--amp:3.8rem}
+.bt .contenido.ampliado{--t1:var(--amp)!important;--t2:calc(var(--amp) * 1.15)!important;--t3:calc(var(--amp) * 1.3)!important;font-size:var(--amp)!important}
+.bt .macrotipo.ampliado,.bt .texto-bloque.ampliado{font-size:var(--amp)!important}
+.bt .macrotipo.ampliado{position:fixed!important;inset:0;z-index:900;overflow:auto;background:var(--fondo);font-size:var(--t3);border:0;border-radius:0;margin:0;padding:2rem clamp(1rem,5vw,3rem) 3rem}
+.bt .texto-bloque.ampliado{position:fixed!important;inset:0;z-index:900;overflow:auto;background:var(--fondo);font-size:var(--t3);border:0;border-radius:0;padding:2rem clamp(1rem,5vw,3rem) 3rem}
+.bt .lupa{flex:none;min-height:5rem;display:flex;align-items:center;gap:.6rem;background:var(--papel);color:var(--tinta);border:4px solid var(--linea);border-radius:2.5rem;padding:.4rem 1.4rem .4rem 1rem;font-weight:700;font-size:var(--t2)}
+.bt .lupa svg{width:2.8rem;height:2.8rem;flex:none}
+/* Orden: Ampliar, debajo Mayúsculas, y después el título */
+.bt .titulo-lupa .lupa{order:1}
+.bt .titulo-lupa .btn-mayus{order:2}
+.bt .titulo-lupa h2,.bt .titulo-lupa h3{order:3}
+.bt .btn-mayus{flex:none;min-height:5rem;display:flex;align-items:center;gap:.6rem;background:var(--papel);color:var(--tinta);border:4px solid var(--linea);border-radius:2.5rem;padding:.4rem 1.4rem .4rem 1rem;font-weight:700;font-size:var(--t2)}
+.bt .btn-mayus .mayus-icono{display:inline-flex;align-items:center;justify-content:center;min-width:2.8rem;height:2.8rem;border:3px solid currentColor;border-radius:.5rem;font-size:1.1rem;letter-spacing:.05em}
+.bt .btn-mayus[aria-pressed="true"]{background:var(--acento);color:var(--acento-txt);border-color:var(--acento)}
+.bt .contenido.ampliado .btn-mayus{display:none}
+/* Encabezado de los cuadros de texto: Ampliar y Mayúsculas, uno al lado del otro */
+.bt .caja-cabecera{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0 0;padding:.6rem;background:var(--lleno);border:3px solid var(--linea);border-bottom:0;border-radius:.8rem .8rem 0 0}
+.bt .caja-cabecera+.texto-bloque,.bt .caja-cabecera+.macrotipo{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}
+.bt .caja-cabecera+.texto-cuerpo{margin-top:0}
+.bt .texto-cuerpo.ampliado{position:fixed!important;inset:0;z-index:900;overflow:auto;background:var(--fondo);font-size:var(--amp)!important;padding:2rem clamp(1rem,5vw,3rem) 3rem;margin:0;border:0}
+/* Todo en mayúsculas */
+.bt.mayus,.bt.mayus *{text-transform:uppercase}
+.bt.mayus .btn-mayus,.bt.mayus .btn-mayus *{text-transform:none}
+.bt .contenido.ampliado{position:fixed!important;inset:0;z-index:900;overflow:auto;background:var(--fondo);padding:1.5rem clamp(1rem,4vw,2.5rem) 3rem;zoom:1!important;--t1:2.3rem;--t2:2.6rem;--t3:3rem;font-size:var(--t1)}
+.bt .contenido.ampliado .lupa{display:none}
+.bt .ver-imagenes{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem}
+.bt .imagen-tablero.solo-grande:not(.grande){display:none}
+.bt .dai-final img:focus{outline:4px solid var(--foco);outline-offset:4px;box-shadow:0 0 12px 2px var(--foco-sombra)}
+</style>
+</head>
+<body>
+<div id="bebras-tangible" class="bt inicio">
+<header class="cabecera"><h1 id="titulo" tabindex="0" aria-describedby="titulo-ayuda">Bebras Tangible</h1><span id="titulo-ayuda" class="vh">Presioná la flecha hacia abajo para continuar.</span></header>
+<div class="disposicion">
+  <nav class="menu" aria-label="Menú">
+    <ul role="tree" id="arbol" aria-label="Menú de Bebras Tangible"><li role="treeitem" id="ti-ayuda" tabindex="-1" aria-labelledby="tl-ayuda" data-voz-id="ayuda" data-abre="c-ayuda"><span class="ti-label" id="tl-ayuda">Ayuda</span></li><li role="treeitem" id="ti-intro" tabindex="-1" aria-labelledby="tl-intro" data-voz-id="intro" data-abre="c-intro"><span class="ti-label" id="tl-intro">¿Cómo jugar?</span></li><li role="treeitem" id="ti-desafios" tabindex="-1" aria-labelledby="tl-desafios" data-voz-id="sec-desafios" aria-expanded="false"><span class="ti-label" id="tl-desafios">Desafíos</span><ul role="group"><li role="treeitem" id="ti-d1" tabindex="-1" aria-labelledby="tl-d1" data-voz-id="d1" aria-expanded="false"><span class="ti-label" id="tl-d1">Desafío 1: Limpiando el pasto</span><ul role="group"><li role="treeitem" id="ti-d1-armar" tabindex="-1" aria-labelledby="tl-d1-armar" data-voz-id="armar" data-abre="c-d1-armar"><span class="ti-label" id="tl-d1-armar">Cómo armar el tablero</span></li><li role="treeitem" id="ti-d1-escuchar" tabindex="-1" aria-labelledby="tl-d1-escuchar" data-voz-id="escuchar" data-abre="c-d1-escuchar"><span class="ti-label" id="tl-d1-escuchar">Escuchar el desafío</span></li><li role="treeitem" id="ti-d1-leer" tabindex="-1" aria-labelledby="tl-d1-leer" data-voz-id="leer" data-abre="c-d1-leer"><span class="ti-label" id="tl-d1-leer">Leer el desafío</span></li></ul></li><li role="treeitem" id="ti-d2" tabindex="-1" aria-labelledby="tl-d2" data-voz-id="d2" aria-expanded="false"><span class="ti-label" id="tl-d2">Desafío 2: La tienda de caramelos</span><ul role="group"><li role="treeitem" id="ti-d2-armar" tabindex="-1" aria-labelledby="tl-d2-armar" data-voz-id="armar" data-abre="c-d2-armar"><span class="ti-label" id="tl-d2-armar">Cómo armar el tablero</span></li><li role="treeitem" id="ti-d2-escuchar" tabindex="-1" aria-labelledby="tl-d2-escuchar" data-voz-id="escuchar" data-abre="c-d2-escuchar"><span class="ti-label" id="tl-d2-escuchar">Escuchar el desafío</span></li><li role="treeitem" id="ti-d2-leer" tabindex="-1" aria-labelledby="tl-d2-leer" data-voz-id="leer" data-abre="c-d2-leer"><span class="ti-label" id="tl-d2-leer">Leer el desafío</span></li></ul></li><li role="treeitem" id="ti-d3" tabindex="-1" aria-labelledby="tl-d3" data-voz-id="d3" aria-expanded="false"><span class="ti-label" id="tl-d3">Desafío 3: El laberinto de Luna</span><ul role="group"><li role="treeitem" id="ti-d3-armar" tabindex="-1" aria-labelledby="tl-d3-armar" data-voz-id="armar" data-abre="c-d3-armar"><span class="ti-label" id="tl-d3-armar">Cómo armar el tablero</span></li><li role="treeitem" id="ti-d3-escuchar" tabindex="-1" aria-labelledby="tl-d3-escuchar" data-voz-id="escuchar" data-abre="c-d3-escuchar"><span class="ti-label" id="tl-d3-escuchar">Escuchar el desafío</span></li><li role="treeitem" id="ti-d3-leer" tabindex="-1" aria-labelledby="tl-d3-leer" data-voz-id="leer" data-abre="c-d3-leer"><span class="ti-label" id="tl-d3-leer">Leer el desafío</span></li></ul></li><li role="treeitem" id="ti-d4" tabindex="-1" aria-labelledby="tl-d4" data-voz-id="d4" aria-expanded="false"><span class="ti-label" id="tl-d4">Desafío 4: Caramelos</span><ul role="group"><li role="treeitem" id="ti-d4-armar" tabindex="-1" aria-labelledby="tl-d4-armar" data-voz-id="armar" data-abre="c-d4-armar"><span class="ti-label" id="tl-d4-armar">Cómo armar el tablero</span></li><li role="treeitem" id="ti-d4-escuchar" tabindex="-1" aria-labelledby="tl-d4-escuchar" data-voz-id="escuchar" data-abre="c-d4-escuchar"><span class="ti-label" id="tl-d4-escuchar">Escuchar el desafío</span></li><li role="treeitem" id="ti-d4-leer" tabindex="-1" aria-labelledby="tl-d4-leer" data-voz-id="leer" data-abre="c-d4-leer"><span class="ti-label" id="tl-d4-leer">Leer el desafío</span></li></ul></li><li role="treeitem" id="ti-d5" tabindex="-1" aria-labelledby="tl-d5" data-voz-id="d5" aria-expanded="false"><span class="ti-label" id="tl-d5">Desafío 5: Tesoro escondido</span><ul role="group"><li role="treeitem" id="ti-d5-armar" tabindex="-1" aria-labelledby="tl-d5-armar" data-voz-id="armar" data-abre="c-d5-armar"><span class="ti-label" id="tl-d5-armar">Cómo armar el tablero</span></li><li role="treeitem" id="ti-d5-escuchar" tabindex="-1" aria-labelledby="tl-d5-escuchar" data-voz-id="escuchar" data-abre="c-d5-escuchar"><span class="ti-label" id="tl-d5-escuchar">Escuchar el desafío</span></li><li role="treeitem" id="ti-d5-leer" tabindex="-1" aria-labelledby="tl-d5-leer" data-voz-id="leer" data-abre="c-d5-leer"><span class="ti-label" id="tl-d5-leer">Leer el desafío</span></li></ul></li><li role="treeitem" id="ti-d6" tabindex="-1" aria-labelledby="tl-d6" data-voz-id="d6" aria-expanded="false"><span class="ti-label" id="tl-d6">Desafío 6: Revoltijo en el hormiguero</span><ul role="group"><li role="treeitem" id="ti-d6-armar" tabindex="-1" aria-labelledby="tl-d6-armar" data-voz-id="armar" data-abre="c-d6-armar"><span class="ti-label" id="tl-d6-armar">Cómo armar el tablero</span></li><li role="treeitem" id="ti-d6-escuchar" tabindex="-1" aria-labelledby="tl-d6-escuchar" data-voz-id="escuchar" data-abre="c-d6-escuchar"><span class="ti-label" id="tl-d6-escuchar">Escuchar el desafío</span></li><li role="treeitem" id="ti-d6-leer" tabindex="-1" aria-labelledby="tl-d6-leer" data-voz-id="leer" data-abre="c-d6-leer"><span class="ti-label" id="tl-d6-leer">Leer el desafío</span></li></ul></li><li role="treeitem" id="ti-d7" tabindex="-1" aria-labelledby="tl-d7" data-voz-id="d7" aria-expanded="false"><span class="ti-label" id="tl-d7">Desafío 7: El tesoro de Ale</span><ul role="group"><li role="treeitem" id="ti-d7-armar" tabindex="-1" aria-labelledby="tl-d7-armar" data-voz-id="armar" data-abre="c-d7-armar"><span class="ti-label" id="tl-d7-armar">Cómo armar el tablero</span></li><li role="treeitem" id="ti-d7-escuchar" tabindex="-1" aria-labelledby="tl-d7-escuchar" data-voz-id="escuchar" data-abre="c-d7-escuchar"><span class="ti-label" id="tl-d7-escuchar">Escuchar el desafío</span></li><li role="treeitem" id="ti-d7-leer" tabindex="-1" aria-labelledby="tl-d7-leer" data-voz-id="leer" data-abre="c-d7-leer"><span class="ti-label" id="tl-d7-leer">Leer el desafío</span></li></ul></li><li role="treeitem" id="ti-d8" tabindex="-1" aria-labelledby="tl-d8" data-voz-id="d8" aria-expanded="false"><span class="ti-label" id="tl-d8">Desafío 8: Laberinto</span><ul role="group"><li role="treeitem" id="ti-d8-armar" tabindex="-1" aria-labelledby="tl-d8-armar" data-voz-id="armar" data-abre="c-d8-armar"><span class="ti-label" id="tl-d8-armar">Cómo armar el tablero</span></li><li role="treeitem" id="ti-d8-escuchar" tabindex="-1" aria-labelledby="tl-d8-escuchar" data-voz-id="escuchar" data-abre="c-d8-escuchar"><span class="ti-label" id="tl-d8-escuchar">Escuchar el desafío</span></li><li role="treeitem" id="ti-d8-leer" tabindex="-1" aria-labelledby="tl-d8-leer" data-voz-id="leer" data-abre="c-d8-leer"><span class="ti-label" id="tl-d8-leer">Leer el desafío</span></li></ul></li><li role="treeitem" id="ti-d9" tabindex="-1" aria-labelledby="tl-d9" data-voz-id="d9" aria-expanded="false"><span class="ti-label" id="tl-d9">Desafío 9: Mesa del comedor</span><ul role="group"><li role="treeitem" id="ti-d9-armar" tabindex="-1" aria-labelledby="tl-d9-armar" data-voz-id="armar" data-abre="c-d9-armar"><span class="ti-label" id="tl-d9-armar">Cómo armar el tablero</span></li><li role="treeitem" id="ti-d9-escuchar" tabindex="-1" aria-labelledby="tl-d9-escuchar" data-voz-id="escuchar" data-abre="c-d9-escuchar"><span class="ti-label" id="tl-d9-escuchar">Escuchar el desafío</span></li><li role="treeitem" id="ti-d9-leer" tabindex="-1" aria-labelledby="tl-d9-leer" data-voz-id="leer" data-abre="c-d9-leer"><span class="ti-label" id="tl-d9-leer">Leer el desafío</span></li></ul></li><li role="treeitem" id="ti-d10" tabindex="-1" aria-labelledby="tl-d10" data-voz-id="d10" aria-expanded="false"><span class="ti-label" id="tl-d10">Desafío 10: Hora de la merienda</span><ul role="group"><li role="treeitem" id="ti-d10-armar" tabindex="-1" aria-labelledby="tl-d10-armar" data-voz-id="armar" data-abre="c-d10-armar"><span class="ti-label" id="tl-d10-armar">Cómo armar el tablero</span></li><li role="treeitem" id="ti-d10-escuchar" tabindex="-1" aria-labelledby="tl-d10-escuchar" data-voz-id="escuchar" data-abre="c-d10-escuchar"><span class="ti-label" id="tl-d10-escuchar">Escuchar el desafío</span></li><li role="treeitem" id="ti-d10-leer" tabindex="-1" aria-labelledby="tl-d10-leer" data-voz-id="leer" data-abre="c-d10-leer"><span class="ti-label" id="tl-d10-leer">Leer el desafío</span></li></ul></li></ul></li></ul>
+  </nav>
+  <main id="contenido"><section class="contenido" id="c-ayuda" aria-labelledby="c-ayuda-t" hidden><h2 id="c-ayuda-t" tabindex="-1">Ayuda</h2>
+<div class="player" id="a-ayuda" data-dur="28" data-fin="28" data-titulo="Ayuda">
+  <p class="player-nombre vh">Audio: Ayuda</p>
+  <audio class="nativo" controls preload="metadata" src="audios/lectura/l-ayuda.mp3"></audio>
+</div>
+<div class="texto-bloque" tabindex="0" role="region" aria-label="Ayuda">
+<ul>
+  <li>Para moverte por el menú, usá la <kbd>flecha hacia arriba</kbd> y la <kbd>flecha hacia abajo</kbd>.</li>
+  <li>Para entrar en una opción, presioná <kbd>Enter</kbd>. Lo que hay adentro empieza solo.</li>
+  <li>Para salir y volver atrás, presioná <kbd>Escape</kbd>.</li>
+  <li>En un audio, la <kbd>flecha derecha</kbd> avanza, la <kbd>flecha izquierda</kbd> retrocede y la <kbd>barra espaciadora</kbd> lo detiene o lo vuelve a reproducir.</li>
+  <li>Al llegar a una opción, una voz te dice qué es.</li>
+</ul>
+</div></section><section class="contenido" id="c-video" aria-labelledby="c-video-t" hidden><h2 id="c-video-t" tabindex="-1">¿Qué es Bebras Tangible?</h2>
+<figure class="video">
+  <video controls preload="metadata" playsinline poster="media/bebras-tangible-poster.jpg" aria-label="Video: Proyecto Bebras Tangible" data-voz-id="video">
+    <source src="media/bebras-tangible.mp4" type="video/mp4">
+  </video>
+</figure>
+<h3 id="c-video-texto-t">Lo que dice el video</h3>
+<div class="texto-bloque" tabindex="0" role="region" aria-label="Lo que dice el video" data-voz-id="leer-video" data-lectura="l-video-texto"><p>Bebras para tocar, escuchar y resolver.</p><p>Bebras Tangible es un kit físico y multisensorial para que estudiantes con discapacidad visual, y con otras necesidades sensoriales o de comprensión, resuelvan los desafíos Bebras de pensamiento computacional... con las manos.</p><p>Adaptamos diez desafíos a un tablero imantado de seis por seis, con piezas impresas en 3D, un librillo en Braille, macrotipo y lectura fácil, y audios descriptivos.</p><p>Todo el diseño parte del Diseño Universal para el Aprendizaje, para que nadie quede afuera.</p><p>Cada pieza se reconoce al tacto. Las celdas del tablero están hundidas y el borde tiene relieve, así es fácil ubicarse sin ver. Y los imanes mantienen cada pieza en su lugar.</p><p>El kit trae un tablero de treinta y seis celdas... dos personajes impresos en 3D, el robot y el castor... cinco cilindros, cada uno con su número en relieve... diez piezas obstáculo que parecen rocas... y quince piezas geométricas: estrellas, hexágonos, rectángulos, círculos y triángulos.</p><p>Las consignas vienen en Braille, en macrotipo, en lectura fácil y en audio, como el que estás escuchando ahora.</p><p>Ya hicimos el primer testeo en la Escuela Especial 198. En noviembre de 2026 viene el segundo, con el kit completo: audios, Braille y macrotipo, probando Limpiando el pasto y El laberinto de Luna.</p><p>Para abril de 2027 queremos tener el diseño final, con la guía docente y el packaging, listo para producir.</p><p>Y después... a las aulas. Primero, a las escuelas especiales del interior y a las escuelas comunes con estudiantes incluidos.</p><p>Porque el pensamiento computacional es para todas y para todos.</p></div></section><section class="contenido" id="c-intro" aria-labelledby="c-intro-t" hidden><h2 id="c-intro-t" tabindex="-1">¿Cómo jugar?</h2>
+<div class="player" id="a-bienvenida" data-dur="75" data-inicio="4" data-titulo="¿Cómo jugar?">
+  <p class="player-nombre vh">Audio: ¿Cómo jugar? (1 minuto y 15 segundos)</p>
+  <audio class="nativo" controls preload="none" src="audios/00-bienvenida.mp3"></audio>
+  <details class="texto">
+    <summary>Leer el texto del audio</summary>
+    <div class="texto-cuerpo"><p>¡Hola! Te damos la bienvenida a Bebras.</p><p>En este juego encontrarás un tablero con treinta y seis divisiones que podrás sentir con tus manos. A estas divisiones las llamaremos casilleros. Dentro de cada casillero podrás colocar las distintas fichas del juego.</p><p>Hay distintos tipos de fichas. Las fichas con puntos serán tus personajes, junto al castor. Las fichas con formas geométricas te servirán para armar los desafíos. Y las fichas irregulares... serán los obstáculos.</p><p>En el juego hay diez desafíos. Cada desafío tiene dos audios: uno te indica cómo colocar las fichas, y el otro te cuenta el desafío. También podrás leer los desafíos en braille, si lo deseas.</p><p>¿Cómo se juega? Primero, explorarás el tablero y las fichas con tus manos. Segundo, escucharás el audio que te indica dónde colocar las fichas. Tercero, escucharás o leerás el desafío. Y por último... ¡manos a la obra! Es hora de resolver el desafío.</p><p>En Bebras no hay apuro. Y si te equivocas, no pasa nada: equivocarse también es aprender.</p><p>¡Que te diviertas jugando!</p></div>
+  </details>
+</div><div class="ver-imagenes"><button type="button" class="boton-simple ver-imagen" data-figura="f-intro-tablero" data-decir="Ver imagen del tablero">Ver imagen del tablero</button><button type="button" class="boton-simple ver-imagen" data-figura="f-intro-fichas" data-decir="Ver imagen de las fichas">Ver imagen de las fichas</button><figure class="imagen-tablero solo-grande" id="f-intro-tablero"><img src="media/tableros/tablero-vacio.svg" width="600" height="600" alt="Imagen del tablero vacío: seis filas de seis casilleros, con la marca triangular en la esquina de arriba a la izquierda." tabindex="-1" data-describe="Imagen del tablero vacío. Es un cuadrado con un marco de madera clara y treinta y seis casilleros oscuros, en seis filas de seis casilleros. La marca triangular está en la esquina de arriba, a la izquierda. Presioná Escape para volver."></figure><figure class="imagen-tablero solo-grande" id="f-intro-fichas"><img src="media/fichas.svg" width="1200" height="1310" alt="Imagen de todas las fichas. Personajes: castor y robot. Fichas con puntos: 1, 2, 3 y 4 puntos, y la ficha lisa. Formas geométricas: círculo, cuadrado, triángulo, estrella y hexágono. Obstáculos: ficha de forma irregular." tabindex="-1" data-describe="Imagen de todas las fichas, en cuatro grupos. Personajes: el castor y el robot. Fichas con puntos: con un punto, con dos puntos, con tres puntos, con cuatro puntos, y la ficha lisa, sin puntos. Formas geométricas: círculo, cuadrado, triángulo, estrella y hexágono. Obstáculos: la ficha de forma irregular. Presioná Escape para volver."></figure></div></section><section class="contenido" id="c-usar-tablero" aria-labelledby="c-usar-tablero-t" hidden><h2 id="c-usar-tablero-t" tabindex="-1">¿Cómo usar el tablero?</h2>
+<div class="player" id="a-tablero" data-dur="57" data-titulo="¿Cómo usar el tablero?">
+  <p class="player-nombre"><span class="vh">Audio: </span>¿Cómo usar el tablero? <span class="dur">(57 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/01-tablero.mp3"></audio>
+  <details class="texto">
+    <summary>Leer el texto del audio</summary>
+    <div class="texto-cuerpo"><p>Ahora vamos a conocer cómo usar el tablero.</p><p>El tablero está formado por treinta y seis casilleros, organizados en seis filas de seis casilleros cada una.</p><p>Antes de empezar, busca la marca del tablero. La marca debe quedar en la esquina de arriba, a la izquierda. Desde ahí comienza el tablero.</p><p>Para recorrer la primera fila, muévete hacia la derecha, casillero por casillero. Uno... dos... tres... cuatro... cinco... seis.</p><p>Cuando llegues al último casillero de la fila, baja a la fila siguiente. Y comienza otra vez desde la izquierda. Así recorrerás todo el tablero, fila por fila.</p><p>Si lo deseas, puedes ponerle un número a cada casillero. Así te será más fácil encontrar cada lugar.</p><p>¡Ahora ya sabes cómo recorrer el tablero!</p></div>
+  </details>
+</div><div class="ver-imagenes"><button type="button" class="boton-simple ver-imagen" data-figura="f-usar-tablero" data-decir="Ver imagen del tablero">Ver imagen del tablero</button><figure class="imagen-tablero solo-grande" id="f-usar-tablero"><img src="media/tableros/tablero-vacio.svg" width="600" height="600" alt="Imagen del tablero vacío: seis filas de seis casilleros, con la marca triangular en la esquina de arriba a la izquierda." tabindex="-1" data-describe="Imagen del tablero vacío. Es un cuadrado con un marco de madera clara y treinta y seis casilleros oscuros, en seis filas de seis casilleros. La marca triangular está en la esquina de arriba, a la izquierda. Presioná Escape para volver."></figure></div></section><section class="contenido" id="c-fichas" aria-labelledby="c-fichas-t" hidden><h2 id="c-fichas-t" tabindex="-1">Las fichas</h2>
+<div class="player" id="a-fichas" data-dur="63" data-titulo="Las fichas">
+  <p class="player-nombre"><span class="vh">Audio: </span>Las fichas <span class="dur">(1 minuto y 3 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/02-fichas.mp3"></audio>
+  <details class="texto">
+    <summary>Leer el texto del audio</summary>
+    <div class="texto-cuerpo"><p>Ahora vamos a conocer las fichas.</p><p>El personaje principal de este juego es el castor. El castor tiene una cola muy grande. ¿Qué nombre le pondrías?</p><p>Otro personaje es el robot. ¿Podés encontrarlo?</p><p>Las fichas con puntos arriba también serán personajes. ¿Cuántas fichas con puntos encontrás? ¿Y cuántos puntos tiene cada una?</p><p>Después tenés las fichas con formas geométricas. Estas fichas representan distintos objetos. ¿Reconocés estas formas?</p><p>No importa si no sabés sus nombres. Lo importante es que encuentres las diferencias entre ellas... y que las puedas reconocer.</p><p>Por último, están las fichas de obstáculos. Tienen formas irregulares. Los obstáculos sirven para impedir el paso.</p><p>¡Ahora ya conocés todas las fichas del juego!</p></div>
+  </details>
+</div><div class="ver-imagenes"><button type="button" class="boton-simple ver-imagen" data-figura="f-fichas" data-decir="Ver imagen de las fichas">Ver imagen de las fichas</button><figure class="imagen-tablero solo-grande" id="f-fichas"><img src="media/fichas.svg" width="1200" height="1310" alt="Imagen de todas las fichas. Personajes: castor y robot. Fichas con puntos: 1, 2, 3 y 4 puntos, y la ficha lisa. Formas geométricas: círculo, cuadrado, triángulo, estrella y hexágono. Obstáculos: ficha de forma irregular." tabindex="-1" data-describe="Imagen de todas las fichas, en cuatro grupos. Personajes: el castor y el robot. Fichas con puntos: con un punto, con dos puntos, con tres puntos, con cuatro puntos, y la ficha lisa, sin puntos. Formas geométricas: círculo, cuadrado, triángulo, estrella y hexágono. Obstáculos: la ficha de forma irregular. Presioná Escape para volver."></figure></div></section><section class="contenido" id="c-d1-armar" aria-labelledby="c-d1-armar-t" hidden><h2 id="c-d1-armar-t" tabindex="-1">Desafío 1: Limpiando el pasto. Cómo armar el tablero</h2>
+<div class="player" id="a-d1" data-dur="87" data-titulo="Cómo armar el tablero del desafío 1">
+  <p class="player-nombre"><span class="vh">Audio: </span>Cómo armar el tablero del desafío 1 <span class="dur">(1 minuto y 27 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-01-colocacion.mp3"></audio>
+  <details class="texto">
+    <summary>Leer el texto del audio</summary>
+    <div class="texto-cuerpo"><p>Vamos a preparar el tablero para el desafío Limpiando el pasto.</p><p>Antes de empezar, una aclaración. Las fichas son cuerpos geométricos: hay cilindros, cubos y prismas. Pero aquí las vamos a nombrar por la forma plana de su cara de arriba. Por eso vamos a hablar de círculo, cuadrado, triángulo, estrella y hexágono.</p><p>Para este desafío vas a usar seis fichas: el robot, el círculo, el cuadrado, el triángulo, la estrella y el hexágono. El hexágono es la forma que tiene seis lados.</p><p>Recordá: la marca del tablero queda en la esquina de arriba, a la izquierda. Las filas se cuentan desde arriba. Los casilleros se cuentan desde la izquierda.</p><p>La estrella va en la primera fila, en el casillero tres.</p><p>El hexágono va en la tercera fila, en el último casillero, el seis.</p><p>El robot va en la cuarta fila, en el primer casillero.</p><p>Ahora vamos a la última fila, la fila seis. Ahí van tres fichas.</p><p>El círculo va en el casillero dos.</p><p>El cuadrado va en el casillero cuatro.</p><p>Y el triángulo va en el casillero cinco.</p><p>¡Muy bien! El tablero está listo. Ahora podés escuchar el desafío.</p></div>
+  </details>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-01.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero con las indicaciones del audio anterior." tabindex="0" data-voz-id="img-armar" loading="lazy"></figure></section><section class="contenido" id="c-d1-escuchar" aria-labelledby="c-d1-escuchar-t" hidden><h2 id="c-d1-escuchar-t" tabindex="-1">Desafío 1: Limpiando el pasto. Escuchar el desafío</h2>
+<div class="player" id="a-d1-enunciado" data-dur="43" data-titulo="Desafío 1: Limpiando el pasto">
+  <p class="player-nombre"><span class="vh">Audio: </span>Desafío 1: Limpiando el pasto <span class="dur">(43 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-01-enunciado.mp3"></audio>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-01.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero para resolver el desafío escuchado." tabindex="0" data-voz-id="img-escuchar" loading="lazy"></figure></section><section class="contenido" id="c-d1-leer" aria-labelledby="c-d1-leer-t" hidden><h2 id="c-d1-leer-t" tabindex="-1">Desafío 1: Limpiando el pasto. Leer el desafío</h2>
+<div class="macrotipo" tabindex="0" role="region" aria-label="Texto del desafío" data-voz-id="texto-desafio" data-lectura="l-d1-texto">
+  <h3>Situación</h3>
+  <p>Después de un concierto, quedaron objetos sobre el pasto.</p><p>Un robot debe recogerlos siguiendo estos pasos:</p><ol><li>Busca la ficha más cercana.</li><li>Se mueve hasta esa ficha.</li><li>Recoge la ficha.</li><li>Desde ese lugar, busca la ficha más cercana.</li><li>Repite los pasos hasta recoger todas las fichas.</li></ol><p>La ficha más cercana es la que está a menos casilleros de distancia, contando movimientos hacia arriba, abajo, derecha o izquierda.</p>
+  <h3>Pregunta</h3>
+  <p class="pregunta">¿Cuál será la última ficha que recogerá el robot en el tablero?</p>
+  
+</div>
+
+<div class="tablero-marco" role="region" aria-label="Imagen del tablero armado del desafío 1" tabindex="0" data-lectura="l-d1-filas">
+<table class="tablero-grande">
+  <caption>Tablero armado del desafío 1: Limpiando el pasto. Las filas van de arriba (1) hacia abajo (6). Los casilleros van de izquierda (1) a derecha (6). La marca está arriba a la izquierda.</caption>
+  <thead><tr><td class="esquina"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="8,8 92,8 8,92" fill="currentColor"/></svg><span class="vh">Marca del tablero</span></td><th scope="col"><span class="vh">Casillero </span>1</th><th scope="col"><span class="vh">Casillero </span>2</th><th scope="col"><span class="vh">Casillero </span>3</th><th scope="col"><span class="vh">Casillero </span>4</th><th scope="col"><span class="vh">Casillero </span>5</th><th scope="col"><span class="vh">Casillero </span>6</th></tr></thead>
+  <tbody><tr><th scope="row"><span class="vh">Fila </span>1</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50.0,10.0 60.6,37.4 89.9,39.0 67.1,57.6 74.7,86.0 50.0,70.0 25.3,86.0 32.9,57.6 10.1,39.0 39.4,37.4" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Estrella</span><span class="vh">Estrella</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>2</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>3</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="82.9,69.0 50.0,88.0 17.1,69.0 17.1,31.0 50.0,12.0 82.9,31.0" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Hexágono</span><span class="vh">Hexágono</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>4</th><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><line x1="50" y1="6" x2="50" y2="22" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="8" r="6" fill="currentColor"/><rect x="18" y="22" width="64" height="58" rx="8" fill="none" stroke="currentColor" stroke-width="7"/><rect x="31" y="38" width="12" height="12" fill="currentColor"/><rect x="57" y="38" width="12" height="12" fill="currentColor"/><rect x="34" y="62" width="32" height="7" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Robot</span><span class="vh">Robot</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>5</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>6</th><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="38" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Círculo</span><span class="vh">Círculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="14" y="14" width="72" height="72" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Cuadrado</span><span class="vh">Cuadrado</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50,8 92,88 8,88" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Triángulo</span><span class="vh">Triángulo</span></td><td class="vacio"><span class="vh">vacío</span></td></tr></tbody>
+</table>
+</div>
+<div class="macrotipo macrotipo-lista" tabindex="0" role="region" aria-label="Las fichas, fila por fila" data-voz-id="fichas-fila" data-lectura="l-d1-filas"><ul class="filas"><li><strong>Fila 1:</strong> estrella en el casillero 3.</li><li><strong>Fila 2:</strong> vacía.</li><li><strong>Fila 3:</strong> hexágono en el casillero 6.</li><li><strong>Fila 4:</strong> robot en el casillero 1.</li><li><strong>Fila 5:</strong> vacía.</li><li><strong>Fila 6:</strong> círculo en el casillero 2; cuadrado en el casillero 4; triángulo en el casillero 5.</li></ul></div>
+<details class="docentes">
+  <summary>Para docentes: respuesta y sugerencias</summary>
+  <div class="texto-cuerpo">
+    <p><strong>Respuesta correcta:</strong> La estrella es la última ficha en levantarse. El robot recoge el círculo, el cuadrado, el triángulo, el hexágono y, por último, la estrella.</p>
+    <p><strong>Sugerencias:</strong></p>
+    <ul><li>Proponé contar en voz alta los casilleros desde el robot hasta cada ficha, recorriéndolos con el dedo. Retirar cada ficha recogida ayuda a saber cuáles quedan.</li><li>Aceptá como respuesta correcta que tus estudiantes mencionen la estrella o la tomen y digan «esta».</li></ul>
+  </div>
+</details></section><section class="contenido" id="c-d2-armar" aria-labelledby="c-d2-armar-t" hidden><h2 id="c-d2-armar-t" tabindex="-1">Desafío 2: La tienda de caramelos. Cómo armar el tablero</h2>
+<div class="player" id="a-d2" data-dur="107" data-titulo="Cómo armar el tablero del desafío 2">
+  <p class="player-nombre"><span class="vh">Audio: </span>Cómo armar el tablero del desafío 2 <span class="dur">(1 minuto y 47 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-02-colocacion.mp3"></audio>
+  <details class="texto">
+    <summary>Leer el texto del audio</summary>
+    <div class="texto-cuerpo"><p>Vamos a preparar el tablero para el desafío La tienda de caramelos.</p><p>Antes de empezar, una aclaración. Las fichas son cuerpos geométricos: hay cilindros, cubos y prismas. Pero aquí las vamos a nombrar por la forma plana de su cara de arriba.</p><p>Para este desafío vas a usar ocho fichas. Cuatro fichas de formas: el cuadrado, el círculo, el triángulo y la estrella. Y cuatro fichas con puntos: con uno, con dos, con tres y con cuatro puntos.</p><p>Recordá: la marca del tablero queda en la esquina de arriba, a la izquierda. Las filas se cuentan desde arriba. Los casilleros se cuentan desde la izquierda.</p><p>Empezamos por la primera fila. Ahí van las cuatro fichas de formas, una al lado de la otra.</p><p>El cuadrado va en el primer casillero.</p><p>El círculo va en el casillero dos.</p><p>El triángulo va en el casillero tres.</p><p>Y la estrella va en el casillero cuatro.</p><p>Ahora vamos con las fichas con puntos. Todas van en el casillero cinco, una debajo de la otra.</p><p>La ficha con un punto va en la tercera fila.</p><p>La ficha con dos puntos va en la cuarta fila.</p><p>La ficha con tres puntos va en la quinta fila.</p><p>Y la ficha con cuatro puntos va en la sexta fila, la última.</p><p>¡Muy bien! El tablero está listo. Ahora podés escuchar el desafío.</p></div>
+  </details>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-02.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero con las indicaciones del audio anterior." tabindex="0" data-voz-id="img-armar" loading="lazy"></figure></section><section class="contenido" id="c-d2-escuchar" aria-labelledby="c-d2-escuchar-t" hidden><h2 id="c-d2-escuchar-t" tabindex="-1">Desafío 2: La tienda de caramelos. Escuchar el desafío</h2>
+<div class="player" id="a-d2-enunciado" data-dur="45" data-titulo="Desafío 2: La tienda de caramelos">
+  <p class="player-nombre"><span class="vh">Audio: </span>Desafío 2: La tienda de caramelos <span class="dur">(45 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-02-enunciado.mp3"></audio>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-02.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero para resolver el desafío escuchado." tabindex="0" data-voz-id="img-escuchar" loading="lazy"></figure></section><section class="contenido" id="c-d2-leer" aria-labelledby="c-d2-leer-t" hidden><h2 id="c-d2-leer-t" tabindex="-1">Desafío 2: La tienda de caramelos. Leer el desafío</h2>
+<div class="macrotipo" tabindex="0" role="region" aria-label="Texto del desafío" data-voz-id="texto-desafio" data-lectura="l-d2-texto">
+  <h3>Situación</h3>
+  <p>Andrés, Bruno, Carla y Débora esperan en una fila para comprar caramelos siguiendo este orden: Andrés, Bruno, Carla y Débora.</p><p>Cada personaje recibirá un solo caramelo.</p><p>El vendedor tiene cuatro caramelos con formas diferentes, ordenados de izquierda a derecha de la siguiente manera: un cuadrado, un círculo, un triángulo y una estrella.</p><p>El primer caramelo, que tiene forma de cuadrado, es para Andrés (la ficha con un punto) y el resto de los caramelos se continúa entregando siguiendo el orden de la fila.</p>
+  <h3>Pregunta</h3>
+  <p class="pregunta">¿Quién recibirá el caramelo con forma de triángulo?</p>
+  
+</div>
+
+<div class="tablero-marco" role="region" aria-label="Imagen del tablero armado del desafío 2" tabindex="0" data-lectura="l-d2-filas">
+<table class="tablero-grande">
+  <caption>Tablero armado del desafío 2: La tienda de caramelos. Las filas van de arriba (1) hacia abajo (6). Los casilleros van de izquierda (1) a derecha (6). La marca está arriba a la izquierda.</caption>
+  <thead><tr><td class="esquina"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="8,8 92,8 8,92" fill="currentColor"/></svg><span class="vh">Marca del tablero</span></td><th scope="col"><span class="vh">Casillero </span>1</th><th scope="col"><span class="vh">Casillero </span>2</th><th scope="col"><span class="vh">Casillero </span>3</th><th scope="col"><span class="vh">Casillero </span>4</th><th scope="col"><span class="vh">Casillero </span>5</th><th scope="col"><span class="vh">Casillero </span>6</th></tr></thead>
+  <tbody><tr><th scope="row"><span class="vh">Fila </span>1</th><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="14" y="14" width="72" height="72" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Cuadrado</span><span class="vh">Cuadrado</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="38" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Círculo</span><span class="vh">Círculo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50,8 92,88 8,88" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Triángulo</span><span class="vh">Triángulo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50.0,10.0 60.6,37.4 89.9,39.0 67.1,57.6 74.7,86.0 50.0,70.0 25.3,86.0 32.9,57.6 10.1,39.0 39.4,37.4" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Estrella</span><span class="vh">Estrella</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>2</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>3</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="50" r="8" fill="currentColor"/></svg><span class="nom" aria-hidden="true">1 punto</span><span class="vh">Ficha con 1 punto</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>4</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="36" cy="50" r="8" fill="currentColor"/><circle cx="64" cy="50" r="8" fill="currentColor"/></svg><span class="nom" aria-hidden="true">2 puntos</span><span class="vh">Ficha con 2 puntos</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>5</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="34" r="8" fill="currentColor"/><circle cx="35" cy="60" r="8" fill="currentColor"/><circle cx="65" cy="60" r="8" fill="currentColor"/></svg><span class="nom" aria-hidden="true">3 puntos</span><span class="vh">Ficha con 3 puntos</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>6</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="36" cy="36" r="8" fill="currentColor"/><circle cx="64" cy="36" r="8" fill="currentColor"/><circle cx="36" cy="64" r="8" fill="currentColor"/><circle cx="64" cy="64" r="8" fill="currentColor"/></svg><span class="nom" aria-hidden="true">4 puntos</span><span class="vh">Ficha con 4 puntos</span></td><td class="vacio"><span class="vh">vacío</span></td></tr></tbody>
+</table>
+</div>
+<div class="macrotipo macrotipo-lista" tabindex="0" role="region" aria-label="Las fichas, fila por fila" data-voz-id="fichas-fila" data-lectura="l-d2-filas"><ul class="filas"><li><strong>Fila 1:</strong> cuadrado en el casillero 1; círculo en el casillero 2; triángulo en el casillero 3; estrella en el casillero 4.</li><li><strong>Fila 2:</strong> vacía.</li><li><strong>Fila 3:</strong> ficha con 1 punto en el casillero 5.</li><li><strong>Fila 4:</strong> ficha con 2 puntos en el casillero 5.</li><li><strong>Fila 5:</strong> ficha con 3 puntos en el casillero 5.</li><li><strong>Fila 6:</strong> ficha con 4 puntos en el casillero 5.</li></ul></div>
+<details class="docentes">
+  <summary>Para docentes: respuesta y sugerencias</summary>
+  <div class="texto-cuerpo">
+    <p><strong>Respuesta correcta:</strong> Carla recibirá el caramelo en forma de triángulo.</p>
+    <p><strong>Sugerencias:</strong></p>
+    <ul><li>Identificá con tu grupo qué ficha representa a cada personaje y nombrá cada caramelo por su forma.</li></ul>
+  </div>
+</details></section><section class="contenido" id="c-d3-armar" aria-labelledby="c-d3-armar-t" hidden><h2 id="c-d3-armar-t" tabindex="-1">Desafío 3: El laberinto de Luna. Cómo armar el tablero</h2>
+<div class="player" id="a-d3" data-dur="140" data-titulo="Cómo armar el tablero del desafío 3">
+  <p class="player-nombre"><span class="vh">Audio: </span>Cómo armar el tablero del desafío 3 <span class="dur">(2 minutos y 20 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-03-colocacion.mp3"></audio>
+  <details class="texto">
+    <summary>Leer el texto del audio</summary>
+    <div class="texto-cuerpo"><p>Vamos a preparar el tablero para el desafío El laberinto de Luna.</p><p>Antes de empezar, una aclaración. Las fichas son cuerpos geométricos: hay cilindros, cubos y prismas. Pero aquí las vamos a nombrar por la forma plana de su cara de arriba.</p><p>Para este desafío vas a usar catorce fichas. Cinco fichas de formas: el círculo, el hexágono, el triángulo, el cuadrado y la estrella. Ocho fichas de obstáculo, las que tienen forma irregular. Y la ficha con un punto.</p><p>Recordá: la marca del tablero queda en la esquina de arriba, a la izquierda. Las filas se cuentan desde arriba. Los casilleros se cuentan desde la izquierda.</p><p>Empezamos por la primera fila.</p><p>El círculo va en el primer casillero.</p><p>El hexágono va en el casillero dos.</p><p>El casillero tres queda vacío.</p><p>El triángulo va en el casillero cuatro.</p><p>El cuadrado va en el casillero cinco.</p><p>Y la estrella va en el casillero seis, el último.</p><p>Ahora vamos a la tercera fila. Ahí van cuatro obstáculos.</p><p>Uno en el casillero dos.</p><p>Otro en el casillero tres.</p><p>Otro en el casillero cuatro.</p><p>Y otro en el casillero seis.</p><p>Ahora vamos a la quinta fila. Ahí van los otros cuatro obstáculos.</p><p>Uno en el primer casillero.</p><p>Otro en el casillero tres.</p><p>Otro en el casillero cuatro.</p><p>Y otro en el casillero cinco.</p><p>Por último, vamos a la sexta fila, la última. La ficha con un punto va en el casillero cuatro.</p><p>¡Muy bien! El tablero está listo. Ahora podés escuchar el desafío.</p></div>
+  </details>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-03.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero con las indicaciones del audio anterior." tabindex="0" data-voz-id="img-armar" loading="lazy"></figure></section><section class="contenido" id="c-d3-escuchar" aria-labelledby="c-d3-escuchar-t" hidden><h2 id="c-d3-escuchar-t" tabindex="-1">Desafío 3: El laberinto de Luna. Escuchar el desafío</h2>
+<div class="player" id="a-d3-enunciado" data-dur="49" data-titulo="Desafío 3: El laberinto de Luna">
+  <p class="player-nombre"><span class="vh">Audio: </span>Desafío 3: El laberinto de Luna <span class="dur">(49 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-03-enunciado.mp3"></audio>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-03.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero para resolver el desafío escuchado." tabindex="0" data-voz-id="img-escuchar" loading="lazy"></figure></section><section class="contenido" id="c-d3-leer" aria-labelledby="c-d3-leer-t" hidden><h2 id="c-d3-leer-t" tabindex="-1">Desafío 3: El laberinto de Luna. Leer el desafío</h2>
+<div class="macrotipo" tabindex="0" role="region" aria-label="Texto del desafío" data-voz-id="texto-desafio" data-lectura="l-d3-texto">
+  <h3>Situación</h3>
+  <p>La pequeña bruja Luna encontró una cueva con cinco tesoros que encontrarás en tu tablero ordenados de izquierda a derecha: una moneda, un rubí, un adorno antiguo, un cofre y una poción mágica.</p><p>Luna es la ficha con un punto. Las fichas de obstáculo bloquean su paso.</p><p>Para llegar a uno de los tesoros, debe recorrer un laberinto siguiendo estas reglas:</p><ol><li>Avanza hacia arriba, hacia la fila de los tesoros, siempre que puede.</li><li>Cuando no puede avanzar, va hacia la derecha del tablero.</li><li>Cuando no puede avanzar ni ir hacia la derecha, va hacia la izquierda del tablero.</li><li>Nunca baja ni vuelve a un casillero por el que ya pasó.</li></ol>
+  <h3>Pregunta</h3>
+  <p class="pregunta">¿A qué tesoro llegará primero Luna?</p>
+  
+</div>
+
+<div class="tablero-marco" role="region" aria-label="Imagen del tablero armado del desafío 3" tabindex="0" data-lectura="l-d3-filas">
+<table class="tablero-grande">
+  <caption>Tablero armado del desafío 3: El laberinto de Luna. Las filas van de arriba (1) hacia abajo (6). Los casilleros van de izquierda (1) a derecha (6). La marca está arriba a la izquierda.</caption>
+  <thead><tr><td class="esquina"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="8,8 92,8 8,92" fill="currentColor"/></svg><span class="vh">Marca del tablero</span></td><th scope="col"><span class="vh">Casillero </span>1</th><th scope="col"><span class="vh">Casillero </span>2</th><th scope="col"><span class="vh">Casillero </span>3</th><th scope="col"><span class="vh">Casillero </span>4</th><th scope="col"><span class="vh">Casillero </span>5</th><th scope="col"><span class="vh">Casillero </span>6</th></tr></thead>
+  <tbody><tr><th scope="row"><span class="vh">Fila </span>1</th><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="38" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Círculo</span><span class="vh">Círculo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="82.9,69.0 50.0,88.0 17.1,69.0 17.1,31.0 50.0,12.0 82.9,31.0" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Hexágono</span><span class="vh">Hexágono</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50,8 92,88 8,88" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Triángulo</span><span class="vh">Triángulo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="14" y="14" width="72" height="72" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Cuadrado</span><span class="vh">Cuadrado</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50.0,10.0 60.6,37.4 89.9,39.0 67.1,57.6 74.7,86.0 50.0,70.0 25.3,86.0 32.9,57.6 10.1,39.0 39.4,37.4" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Estrella</span><span class="vh">Estrella</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>2</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>3</th><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>4</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>5</th><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>6</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="50" r="8" fill="currentColor"/></svg><span class="nom" aria-hidden="true">1 punto</span><span class="vh">Ficha con 1 punto</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr></tbody>
+</table>
+</div>
+<div class="macrotipo macrotipo-lista" tabindex="0" role="region" aria-label="Las fichas, fila por fila" data-voz-id="fichas-fila" data-lectura="l-d3-filas"><ul class="filas"><li><strong>Fila 1:</strong> círculo en el casillero 1; hexágono en el casillero 2; triángulo en el casillero 4; cuadrado en el casillero 5; estrella en el casillero 6.</li><li><strong>Fila 2:</strong> vacía.</li><li><strong>Fila 3:</strong> obstáculo en el casillero 2; obstáculo en el casillero 3; obstáculo en el casillero 4; obstáculo en el casillero 6.</li><li><strong>Fila 4:</strong> vacía.</li><li><strong>Fila 5:</strong> obstáculo en el casillero 1; obstáculo en el casillero 3; obstáculo en el casillero 4; obstáculo en el casillero 5.</li><li><strong>Fila 6:</strong> ficha con 1 punto en el casillero 4.</li></ul></div>
+<details class="docentes">
+  <summary>Para docentes: respuesta y sugerencias</summary>
+  <div class="texto-cuerpo">
+    <p><strong>Respuesta correcta:</strong> El tesoro al que llegará es el cofre, figura cuadrada. Recorrido: derecha, derecha, arriba, arriba, izquierda, arriba, arriba, arriba.</p>
+    <p><strong>Sugerencias:</strong></p>
+    <ul><li>Al presentar la consigna, identificá cada ficha: la bruja es la ficha con un punto; los obstáculos bloquean el paso de Luna; los tesoros están ordenados de izquierda a derecha.</li><li>Derecha e izquierda son siempre las del tablero: Luna avanza sin girar. Si quien resuelve gira con Luna al recorrer, llega a la moneda.</li><li>Si cuesta recordar qué tesoro representa cada pieza, aceptá la respuesta por su forma («el cuadrado»).</li></ul>
+  </div>
+</details></section><section class="contenido" id="c-d4-armar" aria-labelledby="c-d4-armar-t" hidden><h2 id="c-d4-armar-t" tabindex="-1">Desafío 4: Caramelos. Cómo armar el tablero</h2>
+<div class="player" id="a-d4" data-dur="104" data-titulo="Cómo armar el tablero del desafío 4">
+  <p class="player-nombre"><span class="vh">Audio: </span>Cómo armar el tablero del desafío 4 <span class="dur">(1 minuto y 44 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-04-colocacion.mp3"></audio>
+  <details class="texto">
+    <summary>Leer el texto del audio</summary>
+    <div class="texto-cuerpo"><p>Vamos a preparar el tablero para el desafío Caramelos.</p><p>Antes de empezar, una aclaración. Las fichas son cuerpos geométricos: hay cilindros, cubos y prismas. Pero aquí las vamos a nombrar por la forma plana de su cara de arriba.</p><p>Para este desafío vas a usar nueve fichas: cuatro círculos, dos cuadrados y tres triángulos.</p><p>Recordá: la marca del tablero queda en la esquina de arriba, a la izquierda. Las filas se cuentan desde arriba. Los casilleros se cuentan desde la izquierda.</p><p>Las fichas van en la tercera, la cuarta y la quinta fila. En cada fila van tres fichas, en los casilleros dos, tres y cuatro.</p><p>Empezamos por la tercera fila.</p><p>Un círculo va en el casillero dos.</p><p>Un cuadrado va en el casillero tres.</p><p>Y otro círculo va en el casillero cuatro.</p><p>Ahora vamos a la cuarta fila.</p><p>Un triángulo va en el casillero dos.</p><p>Un círculo va en el casillero tres.</p><p>Y un cuadrado va en el casillero cuatro.</p><p>Ahora vamos a la quinta fila.</p><p>Un triángulo va en el casillero dos.</p><p>Otro triángulo va en el casillero tres.</p><p>Y el último círculo va en el casillero cuatro.</p><p>¡Muy bien! El tablero está listo. Ahora podés escuchar el desafío.</p></div>
+  </details>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-04.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero con las indicaciones del audio anterior." tabindex="0" data-voz-id="img-armar" loading="lazy"></figure></section><section class="contenido" id="c-d4-escuchar" aria-labelledby="c-d4-escuchar-t" hidden><h2 id="c-d4-escuchar-t" tabindex="-1">Desafío 4: Caramelos. Escuchar el desafío</h2>
+<div class="player" id="a-d4-enunciado" data-dur="70" data-titulo="Desafío 4: Caramelos">
+  <p class="player-nombre"><span class="vh">Audio: </span>Desafío 4: Caramelos <span class="dur">(1 minuto y 10 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-04-enunciado.mp3"></audio>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-04.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero para resolver el desafío escuchado." tabindex="0" data-voz-id="img-escuchar" loading="lazy"></figure></section><section class="contenido" id="c-d4-leer" aria-labelledby="c-d4-leer-t" hidden><h2 id="c-d4-leer-t" tabindex="-1">Desafío 4: Caramelos. Leer el desafío</h2>
+<div class="macrotipo" tabindex="0" role="region" aria-label="Texto del desafío" data-voz-id="texto-desafio" data-lectura="l-d4-texto">
+  <h3>Situación</h3>
+  <p>Gabi tiene 9 caramelos y quiere repartir algunos entre sus amigas.</p><p>Los clasifica de la siguiente forma: 4 caramelos redondos, 2 caramelos cuadrados y 3 caramelos triangulares.</p><p>Gabi puede repartirlos en diferentes órdenes, pero cada amiga sigue una regla:</p><ul><li>Ana toma la mitad de los caramelos redondos que queden en ese momento. Cuando la cantidad no se puede dividir en dos partes iguales, toma la cantidad menor. Por ejemplo, si quedan 5 caramelos, toma 2.</li><li>Lía toma un caramelo de cada tipo del que queden, por lo menos, 2 caramelos.</li><li>María toma 2 caramelos triangulares.</li></ul><p>Después de cada turno, Gabi retira de la bandeja los caramelos que recibió esa amiga.</p>
+  <h3>Pregunta</h3>
+  <p class="pregunta">¿En qué orden debe Gabi repartir los caramelos para quedarse con la mayor cantidad posible?</p>
+  <ol class="opciones" type="A"><li>Ana, Lía y María.</li><li>María, Lía y Ana.</li><li>Lía, Ana y María.</li><li>María, Ana y Lía.</li></ol>
+</div>
+
+<div class="tablero-marco" role="region" aria-label="Imagen del tablero armado del desafío 4" tabindex="0" data-lectura="l-d4-filas">
+<table class="tablero-grande">
+  <caption>Tablero armado del desafío 4: Caramelos. Las filas van de arriba (1) hacia abajo (6). Los casilleros van de izquierda (1) a derecha (6). La marca está arriba a la izquierda.</caption>
+  <thead><tr><td class="esquina"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="8,8 92,8 8,92" fill="currentColor"/></svg><span class="vh">Marca del tablero</span></td><th scope="col"><span class="vh">Casillero </span>1</th><th scope="col"><span class="vh">Casillero </span>2</th><th scope="col"><span class="vh">Casillero </span>3</th><th scope="col"><span class="vh">Casillero </span>4</th><th scope="col"><span class="vh">Casillero </span>5</th><th scope="col"><span class="vh">Casillero </span>6</th></tr></thead>
+  <tbody><tr><th scope="row"><span class="vh">Fila </span>1</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>2</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>3</th><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="38" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Círculo</span><span class="vh">Círculo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="14" y="14" width="72" height="72" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Cuadrado</span><span class="vh">Cuadrado</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="38" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Círculo</span><span class="vh">Círculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>4</th><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50,8 92,88 8,88" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Triángulo</span><span class="vh">Triángulo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="38" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Círculo</span><span class="vh">Círculo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="14" y="14" width="72" height="72" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Cuadrado</span><span class="vh">Cuadrado</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>5</th><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50,8 92,88 8,88" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Triángulo</span><span class="vh">Triángulo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50,8 92,88 8,88" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Triángulo</span><span class="vh">Triángulo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="38" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Círculo</span><span class="vh">Círculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>6</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr></tbody>
+</table>
+</div>
+<div class="macrotipo macrotipo-lista" tabindex="0" role="region" aria-label="Las fichas, fila por fila" data-voz-id="fichas-fila" data-lectura="l-d4-filas"><ul class="filas"><li><strong>Fila 1:</strong> vacía.</li><li><strong>Fila 2:</strong> vacía.</li><li><strong>Fila 3:</strong> círculo en el casillero 2; cuadrado en el casillero 3; círculo en el casillero 4.</li><li><strong>Fila 4:</strong> triángulo en el casillero 2; círculo en el casillero 3; cuadrado en el casillero 4.</li><li><strong>Fila 5:</strong> triángulo en el casillero 2; triángulo en el casillero 3; círculo en el casillero 4.</li><li><strong>Fila 6:</strong> vacía.</li></ul></div>
+<details class="docentes">
+  <summary>Para docentes: respuesta y sugerencias</summary>
+  <div class="texto-cuerpo">
+    <p><strong>Respuesta correcta:</strong> B: María, Lía y Ana.</p>
+    <p><strong>Sugerencias:</strong></p>
+    <ul><li>Sugerí usar un recipiente del aula para cada amiga, con los caramelos que recibe. Así es más fácil contar los que quedan.</li><li>Proponé probar una opción completa y volver a armar el tablero antes de la siguiente. Si hace falta, empezá con dos opciones.</li></ul>
+  </div>
+</details></section><section class="contenido" id="c-d5-armar" aria-labelledby="c-d5-armar-t" hidden><h2 id="c-d5-armar-t" tabindex="-1">Desafío 5: Tesoro escondido. Cómo armar el tablero</h2>
+<div class="player" id="a-d5" data-dur="85" data-titulo="Cómo armar el tablero del desafío 5">
+  <p class="player-nombre"><span class="vh">Audio: </span>Cómo armar el tablero del desafío 5 <span class="dur">(1 minuto y 25 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-05-colocacion.mp3"></audio>
+  <details class="texto">
+    <summary>Leer el texto del audio</summary>
+    <div class="texto-cuerpo"><p>Vamos a preparar el tablero para el desafío Tesoro escondido.</p><p>Antes de empezar, una aclaración. Las fichas son cuerpos geométricos: hay cilindros, cubos y prismas. Pero aquí las vamos a nombrar por la forma plana de su cara de arriba.</p><p>Para este desafío vas a usar cinco fichas: la estrella, el hexágono, el círculo, el cuadrado y el triángulo.</p><p>Recordá: la marca del tablero queda en la esquina de arriba, a la izquierda. Las filas se cuentan desde arriba. Los casilleros se cuentan desde la izquierda.</p><p>La estrella va en la primera fila, en el primer casillero, justo al lado de la marca.</p><p>El hexágono va en la segunda fila, en el casillero cuatro.</p><p>Ahora vamos a la quinta fila. Ahí van dos fichas.</p><p>El círculo va en el primer casillero.</p><p>Y el cuadrado va en el casillero cinco.</p><p>Por último, el triángulo va en la sexta fila, la última, en el casillero cinco. Queda justo debajo del cuadrado.</p><p>¡Muy bien! El tablero está listo. Ahora podés escuchar el desafío.</p></div>
+  </details>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-05.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero con las indicaciones del audio anterior." tabindex="0" data-voz-id="img-armar" loading="lazy"></figure></section><section class="contenido" id="c-d5-escuchar" aria-labelledby="c-d5-escuchar-t" hidden><h2 id="c-d5-escuchar-t" tabindex="-1">Desafío 5: Tesoro escondido. Escuchar el desafío</h2>
+<div class="player" id="a-d5-enunciado" data-dur="39" data-titulo="Desafío 5: Tesoro escondido">
+  <p class="player-nombre"><span class="vh">Audio: </span>Desafío 5: Tesoro escondido <span class="dur">(39 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-05-enunciado.mp3"></audio>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-05.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero para resolver el desafío escuchado." tabindex="0" data-voz-id="img-escuchar" loading="lazy"></figure></section><section class="contenido" id="c-d5-leer" aria-labelledby="c-d5-leer-t" hidden><h2 id="c-d5-leer-t" tabindex="-1">Desafío 5: Tesoro escondido. Leer el desafío</h2>
+<div class="macrotipo" tabindex="0" role="region" aria-label="Texto del desafío" data-voz-id="texto-desafio" data-lectura="l-d5-texto">
+  <h3>Situación</h3>
+  <p>Un equipo de arqueología está buscando un tesoro muy especial.</p><p>Hallaron un mapa y las siguientes instrucciones para encontrarlo:</p><ol><li>El inicio está indicado por la estrella.</li><li>Ir cuatro cuadrados al sur.</li><li>Ir cuatro cuadrados al este.</li><li>Ir un cuadrado al sur.</li></ol><p>En el tablero, el norte está arriba (el borde de la marca triangular), el sur abajo, el este a la derecha y el oeste a la izquierda.</p>
+  <h3>Pregunta</h3>
+  <p class="pregunta">¿Cuál es el tesoro?</p>
+  
+</div>
+
+<div class="tablero-marco" role="region" aria-label="Imagen del tablero armado del desafío 5" tabindex="0" data-lectura="l-d5-filas">
+<table class="tablero-grande">
+  <caption>Tablero armado del desafío 5: Tesoro escondido. Las filas van de arriba (1) hacia abajo (6). Los casilleros van de izquierda (1) a derecha (6). La marca está arriba a la izquierda.</caption>
+  <thead><tr><td class="esquina"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="8,8 92,8 8,92" fill="currentColor"/></svg><span class="vh">Marca del tablero</span></td><th scope="col"><span class="vh">Casillero </span>1</th><th scope="col"><span class="vh">Casillero </span>2</th><th scope="col"><span class="vh">Casillero </span>3</th><th scope="col"><span class="vh">Casillero </span>4</th><th scope="col"><span class="vh">Casillero </span>5</th><th scope="col"><span class="vh">Casillero </span>6</th></tr></thead>
+  <tbody><tr><th scope="row"><span class="vh">Fila </span>1</th><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50.0,10.0 60.6,37.4 89.9,39.0 67.1,57.6 74.7,86.0 50.0,70.0 25.3,86.0 32.9,57.6 10.1,39.0 39.4,37.4" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Estrella</span><span class="vh">Estrella</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>2</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="82.9,69.0 50.0,88.0 17.1,69.0 17.1,31.0 50.0,12.0 82.9,31.0" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Hexágono</span><span class="vh">Hexágono</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>3</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>4</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>5</th><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="38" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Círculo</span><span class="vh">Círculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="14" y="14" width="72" height="72" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Cuadrado</span><span class="vh">Cuadrado</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>6</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50,8 92,88 8,88" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Triángulo</span><span class="vh">Triángulo</span></td><td class="vacio"><span class="vh">vacío</span></td></tr></tbody>
+</table>
+</div>
+<div class="macrotipo macrotipo-lista" tabindex="0" role="region" aria-label="Las fichas, fila por fila" data-voz-id="fichas-fila" data-lectura="l-d5-filas"><ul class="filas"><li><strong>Fila 1:</strong> estrella en el casillero 1.</li><li><strong>Fila 2:</strong> hexágono en el casillero 4.</li><li><strong>Fila 3:</strong> vacía.</li><li><strong>Fila 4:</strong> vacía.</li><li><strong>Fila 5:</strong> círculo en el casillero 1; cuadrado en el casillero 5.</li><li><strong>Fila 6:</strong> triángulo en el casillero 5.</li></ul></div>
+<details class="docentes">
+  <summary>Para docentes: respuesta y sugerencias</summary>
+  <div class="texto-cuerpo">
+    <p><strong>Respuesta correcta:</strong> El triángulo.</p>
+    <p><strong>Sugerencias:</strong></p>
+    <ul><li>Recorran el camino con el dedo y cuenten los cuadrados en voz alta. Los dos primeros tramos terminan sobre el círculo y el cuadrado. Recordá a tu grupo que el tesoro está al final de todas las instrucciones.</li></ul>
+  </div>
+</details></section><section class="contenido" id="c-d6-armar" aria-labelledby="c-d6-armar-t" hidden><h2 id="c-d6-armar-t" tabindex="-1">Desafío 6: Revoltijo en el hormiguero. Cómo armar el tablero</h2>
+<div class="player" id="a-d6" data-dur="96" data-titulo="Cómo armar el tablero del desafío 6">
+  <p class="player-nombre"><span class="vh">Audio: </span>Cómo armar el tablero del desafío 6 <span class="dur">(1 minuto y 36 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-06-colocacion.mp3"></audio>
+  <details class="texto">
+    <summary>Leer el texto del audio</summary>
+    <div class="texto-cuerpo"><p>Vamos a preparar el tablero para el desafío Revoltijo en el hormiguero.</p><p>Antes de empezar, una aclaración. Las fichas son cuerpos geométricos: hay cilindros, cubos y prismas. Pero aquí las vamos a nombrar por la forma plana de su cara de arriba.</p><p>Para este desafío vas a usar siete fichas: cinco círculos, una ficha de obstáculo, la que tiene forma irregular, y la ficha con un punto.</p><p>Recordá: la marca del tablero queda en la esquina de arriba, a la izquierda. Las filas se cuentan desde arriba. Los casilleros se cuentan desde la izquierda.</p><p>Empezamos por la primera fila. Ahí van dos círculos.</p><p>Uno en el casillero dos.</p><p>Y otro en el casillero cuatro.</p><p>La segunda fila queda vacía.</p><p>Ahora vamos a la tercera fila.</p><p>Un círculo va en el casillero cinco.</p><p>Y el obstáculo va en el casillero seis, el último.</p><p>En la cuarta fila, un círculo va en el casillero cuatro.</p><p>En la quinta fila, un círculo va en el casillero dos.</p><p>Por último, vamos a la sexta fila. La ficha con un punto va en el primer casillero.</p><p>¡Muy bien! El tablero está listo. Ahora podés escuchar el desafío.</p></div>
+  </details>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-06.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero con las indicaciones del audio anterior." tabindex="0" data-voz-id="img-armar" loading="lazy"></figure></section><section class="contenido" id="c-d6-escuchar" aria-labelledby="c-d6-escuchar-t" hidden><h2 id="c-d6-escuchar-t" tabindex="-1">Desafío 6: Revoltijo en el hormiguero. Escuchar el desafío</h2>
+<div class="player" id="a-d6-enunciado" data-dur="72" data-titulo="Desafío 6: Revoltijo en el hormiguero">
+  <p class="player-nombre"><span class="vh">Audio: </span>Desafío 6: Revoltijo en el hormiguero <span class="dur">(1 minuto y 12 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-06-enunciado.mp3"></audio>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-06.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero para resolver el desafío escuchado." tabindex="0" data-voz-id="img-escuchar" loading="lazy"></figure></section><section class="contenido" id="c-d6-leer" aria-labelledby="c-d6-leer-t" hidden><h2 id="c-d6-leer-t" tabindex="-1">Desafío 6: Revoltijo en el hormiguero. Leer el desafío</h2>
+<div class="macrotipo" tabindex="0" role="region" aria-label="Texto del desafío" data-voz-id="texto-desafio" data-lectura="l-d6-texto">
+  <h3>Situación</h3>
+  <p>Juana quiere llegar hasta el hormiguero.</p><p>Para eso, debe recoger todas las hormigas siguiendo estos movimientos: derecha, izquierda, arriba y abajo.</p><p>Juana es la ficha con un punto, las hormigas son los círculos y el hormiguero es la ficha de obstáculo.</p><p>Con cada comando, Juana avanza en línea recta los casilleros que necesite. Cuando pasa por una hormiga, la recoge.</p><p>Juana no puede pasar dos veces por el mismo casillero.</p>
+  <h3>Pregunta</h3>
+  <p class="pregunta">¿Qué comandos debés darle a Juana para que llegue al hormiguero recogiendo todas las hormigas?</p>
+  <ol class="opciones" type="A"><li>Derecha, arriba, derecha, abajo, derecha, arriba, derecha.</li><li>Derecha, arriba, derecha, arriba, derecha, arriba, derecha, abajo, derecha, abajo, derecha.</li><li>Derecha, arriba, derecha, arriba, izquierda, abajo, derecha.</li><li>Derecha, arriba, derecha, abajo, derecha, abajo, derecha.</li></ol>
+</div>
+
+<div class="tablero-marco" role="region" aria-label="Imagen del tablero armado del desafío 6" tabindex="0" data-lectura="l-d6-filas">
+<table class="tablero-grande">
+  <caption>Tablero armado del desafío 6: Revoltijo en el hormiguero. Las filas van de arriba (1) hacia abajo (6). Los casilleros van de izquierda (1) a derecha (6). La marca está arriba a la izquierda.</caption>
+  <thead><tr><td class="esquina"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="8,8 92,8 8,92" fill="currentColor"/></svg><span class="vh">Marca del tablero</span></td><th scope="col"><span class="vh">Casillero </span>1</th><th scope="col"><span class="vh">Casillero </span>2</th><th scope="col"><span class="vh">Casillero </span>3</th><th scope="col"><span class="vh">Casillero </span>4</th><th scope="col"><span class="vh">Casillero </span>5</th><th scope="col"><span class="vh">Casillero </span>6</th></tr></thead>
+  <tbody><tr><th scope="row"><span class="vh">Fila </span>1</th><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="38" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Círculo</span><span class="vh">Círculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="38" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Círculo</span><span class="vh">Círculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>2</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>3</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="38" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Círculo</span><span class="vh">Círculo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>4</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="38" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Círculo</span><span class="vh">Círculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>5</th><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="38" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Círculo</span><span class="vh">Círculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>6</th><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="50" r="8" fill="currentColor"/></svg><span class="nom" aria-hidden="true">1 punto</span><span class="vh">Ficha con 1 punto</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr></tbody>
+</table>
+</div>
+<div class="macrotipo macrotipo-lista" tabindex="0" role="region" aria-label="Las fichas, fila por fila" data-voz-id="fichas-fila" data-lectura="l-d6-filas"><ul class="filas"><li><strong>Fila 1:</strong> círculo en el casillero 2; círculo en el casillero 4.</li><li><strong>Fila 2:</strong> vacía.</li><li><strong>Fila 3:</strong> círculo en el casillero 5; obstáculo en el casillero 6.</li><li><strong>Fila 4:</strong> círculo en el casillero 4.</li><li><strong>Fila 5:</strong> círculo en el casillero 2.</li><li><strong>Fila 6:</strong> ficha con 1 punto en el casillero 1.</li></ul></div>
+<details class="docentes">
+  <summary>Para docentes: respuesta y sugerencias</summary>
+  <div class="texto-cuerpo">
+    <p><strong>Respuesta correcta:</strong> A. Juana avanza 1 casillero a la derecha, 5 hacia arriba, 2 a la derecha, 3 hacia abajo, 1 a la derecha, 1 hacia arriba y 1 a la derecha.</p>
+    <p><strong>Sugerencias:</strong></p>
+    <ul><li>Proponé retirar cada hormiga cuando Juana pasa por ella. Así es más fácil saber cuántas faltan.</li><li>Con las opciones B y D quedan hormigas sin recoger. La opción C funciona solo si Juana pasa dos veces por el mismo casillero.</li></ul>
+  </div>
+</details></section><section class="contenido" id="c-d7-armar" aria-labelledby="c-d7-armar-t" hidden><h2 id="c-d7-armar-t" tabindex="-1">Desafío 7: El tesoro de Ale. Cómo armar el tablero</h2>
+<div class="player" id="a-d7" data-dur="112" data-titulo="Cómo armar el tablero del desafío 7">
+  <p class="player-nombre"><span class="vh">Audio: </span>Cómo armar el tablero del desafío 7 <span class="dur">(1 minuto y 52 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-07-colocacion.mp3"></audio>
+  <details class="texto">
+    <summary>Leer el texto del audio</summary>
+    <div class="texto-cuerpo"><p>Vamos a preparar el tablero para el desafío El tesoro de Ale.</p><p>Antes de empezar, una aclaración. Las fichas son cuerpos geométricos: hay cilindros, cubos y prismas. Pero aquí las vamos a nombrar por la forma plana de su cara de arriba.</p><p>Para este desafío vas a usar doce fichas: la estrella, dos triángulos, ocho fichas de obstáculo, las que tienen forma irregular, y la ficha con un punto.</p><p>Recordá: la marca del tablero queda en la esquina de arriba, a la izquierda. Las filas se cuentan desde arriba. Los casilleros se cuentan desde la izquierda. Vamos a recorrer el tablero fila por fila.</p><p>En la primera fila, la estrella va en el casillero seis, el último.</p><p>En la segunda fila van dos obstáculos.</p><p>Uno en el casillero dos.</p><p>Y otro en el casillero cuatro.</p><p>Ahora vamos a la tercera fila.</p><p>Un triángulo va en el casillero dos.</p><p>Un obstáculo va en el casillero cuatro.</p><p>Y otro obstáculo va en el casillero seis.</p><p>En la cuarta fila van dos obstáculos.</p><p>Uno en el casillero dos.</p><p>Y otro en el casillero cinco.</p><p>Ahora vamos a la quinta fila.</p><p>Un obstáculo va en el casillero cuatro.</p><p>Y el otro triángulo va en el casillero cinco.</p><p>Por último, vamos a la sexta fila.</p><p>La ficha con un punto va en el primer casillero.</p><p>Y el último obstáculo va en el casillero cuatro.</p><p>¡Muy bien! El tablero está listo. Ahora podés escuchar el desafío.</p></div>
+  </details>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-07.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero con las indicaciones del audio anterior." tabindex="0" data-voz-id="img-armar" loading="lazy"></figure></section><section class="contenido" id="c-d7-escuchar" aria-labelledby="c-d7-escuchar-t" hidden><h2 id="c-d7-escuchar-t" tabindex="-1">Desafío 7: El tesoro de Ale. Escuchar el desafío</h2>
+<div class="player" id="a-d7-enunciado" data-dur="72" data-titulo="Desafío 7: El tesoro de Ale">
+  <p class="player-nombre"><span class="vh">Audio: </span>Desafío 7: El tesoro de Ale <span class="dur">(1 minuto y 12 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-07-enunciado.mp3"></audio>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-07.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero para resolver el desafío escuchado." tabindex="0" data-voz-id="img-escuchar" loading="lazy"></figure></section><section class="contenido" id="c-d7-leer" aria-labelledby="c-d7-leer-t" hidden><h2 id="c-d7-leer-t" tabindex="-1">Desafío 7: El tesoro de Ale. Leer el desafío</h2>
+<div class="macrotipo" tabindex="0" role="region" aria-label="Texto del desafío" data-voz-id="texto-desafio" data-lectura="l-d7-texto">
+  <h3>Situación</h3>
+  <p>Ale, el explorador, quiere llegar al tesoro. Ale es la ficha con un punto y el tesoro es la estrella.</p><p>En el tablero, las fichas de obstáculo representan el agua y los triángulos representan las montañas. Los casilleros vacíos son pasto.</p><p>Ale debe seguir tres reglas:</p><ol><li>Puede pisar el pasto, pero no el agua.</li><li>Debe pasar por al menos una montaña.</li><li>Solo puede moverse hacia arriba, abajo, derecha o izquierda. No puede moverse en diagonal.</li></ol>
+  <h3>Pregunta</h3>
+  <p class="pregunta">¿Qué camino lleva a Ale hasta el tesoro siguiendo todas las reglas?</p>
+  <ol class="opciones" type="A"><li>5 casilleros hacia arriba y 5 casilleros hacia la derecha.</li><li>2 a la derecha, 1 arriba, 3 a la derecha y 4 arriba.</li><li>3 arriba, 2 a la derecha, 2 arriba y 3 a la derecha.</li><li>3 arriba, 1 a la derecha, 2 arriba y 4 a la derecha.</li></ol>
+</div>
+
+<div class="tablero-marco" role="region" aria-label="Imagen del tablero armado del desafío 7" tabindex="0" data-lectura="l-d7-filas">
+<table class="tablero-grande">
+  <caption>Tablero armado del desafío 7: El tesoro de Ale. Las filas van de arriba (1) hacia abajo (6). Los casilleros van de izquierda (1) a derecha (6). La marca está arriba a la izquierda.</caption>
+  <thead><tr><td class="esquina"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="8,8 92,8 8,92" fill="currentColor"/></svg><span class="vh">Marca del tablero</span></td><th scope="col"><span class="vh">Casillero </span>1</th><th scope="col"><span class="vh">Casillero </span>2</th><th scope="col"><span class="vh">Casillero </span>3</th><th scope="col"><span class="vh">Casillero </span>4</th><th scope="col"><span class="vh">Casillero </span>5</th><th scope="col"><span class="vh">Casillero </span>6</th></tr></thead>
+  <tbody><tr><th scope="row"><span class="vh">Fila </span>1</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50.0,10.0 60.6,37.4 89.9,39.0 67.1,57.6 74.7,86.0 50.0,70.0 25.3,86.0 32.9,57.6 10.1,39.0 39.4,37.4" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Estrella</span><span class="vh">Estrella</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>2</th><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>3</th><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50,8 92,88 8,88" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Triángulo</span><span class="vh">Triángulo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>4</th><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>5</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50,8 92,88 8,88" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Triángulo</span><span class="vh">Triángulo</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>6</th><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="50" r="8" fill="currentColor"/></svg><span class="nom" aria-hidden="true">1 punto</span><span class="vh">Ficha con 1 punto</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr></tbody>
+</table>
+</div>
+<div class="macrotipo macrotipo-lista" tabindex="0" role="region" aria-label="Las fichas, fila por fila" data-voz-id="fichas-fila" data-lectura="l-d7-filas"><ul class="filas"><li><strong>Fila 1:</strong> estrella en el casillero 6.</li><li><strong>Fila 2:</strong> obstáculo en el casillero 2; obstáculo en el casillero 4.</li><li><strong>Fila 3:</strong> triángulo en el casillero 2; obstáculo en el casillero 4; obstáculo en el casillero 6.</li><li><strong>Fila 4:</strong> obstáculo en el casillero 2; obstáculo en el casillero 5.</li><li><strong>Fila 5:</strong> obstáculo en el casillero 4; triángulo en el casillero 5.</li><li><strong>Fila 6:</strong> ficha con 1 punto en el casillero 1; obstáculo en el casillero 4.</li></ul></div>
+<details class="docentes">
+  <summary>Para docentes: respuesta y sugerencias</summary>
+  <div class="texto-cuerpo">
+    <p><strong>Respuesta correcta:</strong> C.</p>
+    <p><strong>Sugerencias:</strong></p>
+    <ul><li>Proponé recorrer cada opción con el dedo, casillero por casillero. Al terminar, vuelvan al punto de partida antes de probar la siguiente.</li><li>Conversá sobre por qué se descartan las otras opciones: A llega al tesoro sin pasar por una montaña, y B y D pisan el agua.</li></ul>
+  </div>
+</details></section><section class="contenido" id="c-d8-armar" aria-labelledby="c-d8-armar-t" hidden><h2 id="c-d8-armar-t" tabindex="-1">Desafío 8: Laberinto. Cómo armar el tablero</h2>
+<div class="player" id="a-d8" data-dur="151" data-titulo="Cómo armar el tablero del desafío 8">
+  <p class="player-nombre"><span class="vh">Audio: </span>Cómo armar el tablero del desafío 8 <span class="dur">(2 minutos y 31 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-08-colocacion.mp3"></audio>
+  <details class="texto">
+    <summary>Leer el texto del audio</summary>
+    <div class="texto-cuerpo"><p>Vamos a preparar el tablero para el desafío Laberinto.</p><p>Antes de empezar, una aclaración. Las fichas son cuerpos geométricos: hay cilindros, cubos y prismas. Pero aquí las vamos a nombrar por la forma plana de su cara de arriba.</p><p>Para este desafío vas a usar quince fichas: el castor, cuatro fichas de formas, que son el círculo, el hexágono, el triángulo y el cuadrado, y diez fichas de obstáculo, las que tienen forma irregular.</p><p>Este tablero queda muy lleno. Por eso, colocá cada ficha con cuidado.</p><p>Recordá: la marca del tablero queda en la esquina de arriba, a la izquierda. Las filas se cuentan desde arriba. Los casilleros se cuentan desde la izquierda. Vamos a recorrer el tablero fila por fila.</p><p>Empezamos por la primera fila.</p><p>El círculo va en el casillero tres.</p><p>Y el hexágono va en el casillero seis, el último.</p><p>En la segunda fila van tres obstáculos.</p><p>Uno en el casillero dos.</p><p>Otro en el casillero tres.</p><p>Y otro en el casillero cinco.</p><p>Ahora vamos a la tercera fila.</p><p>Un obstáculo va en el primer casillero.</p><p>El castor va en el casillero tres.</p><p>Y otro obstáculo va en el casillero cinco.</p><p>Ahora vamos a la cuarta fila.</p><p>Un obstáculo va en el casillero dos.</p><p>Otro obstáculo va en el casillero tres.</p><p>Otro obstáculo va en el casillero cinco.</p><p>Y el triángulo va en el casillero seis, el último.</p><p>En la quinta fila van dos obstáculos.</p><p>Uno en el casillero tres.</p><p>Y otro en el casillero cinco.</p><p>Por último, en la sexta fila, el cuadrado va en el primer casillero.</p><p>¡Muy bien! El tablero está listo. Ahora podés escuchar el desafío.</p></div>
+  </details>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-08.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero con las indicaciones del audio anterior." tabindex="0" data-voz-id="img-armar" loading="lazy"></figure></section><section class="contenido" id="c-d8-escuchar" aria-labelledby="c-d8-escuchar-t" hidden><h2 id="c-d8-escuchar-t" tabindex="-1">Desafío 8: Laberinto. Escuchar el desafío</h2>
+<div class="player" id="a-d8-enunciado" data-dur="38" data-titulo="Desafío 8: Laberinto">
+  <p class="player-nombre"><span class="vh">Audio: </span>Desafío 8: Laberinto <span class="dur">(38 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-08-enunciado.mp3"></audio>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-08.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero para resolver el desafío escuchado." tabindex="0" data-voz-id="img-escuchar" loading="lazy"></figure></section><section class="contenido" id="c-d8-leer" aria-labelledby="c-d8-leer-t" hidden><h2 id="c-d8-leer-t" tabindex="-1">Desafío 8: Laberinto. Leer el desafío</h2>
+<div class="macrotipo" tabindex="0" role="region" aria-label="Texto del desafío" data-voz-id="texto-desafio" data-lectura="l-d8-texto">
+  <h3>Situación</h3>
+  <p>El castor quedó atrapado en un laberinto.</p><p>Las fichas de obstáculo son paredes: el castor no las puede atravesar.</p><p>En el borde del tablero hay cuatro salidas, marcadas con fichas: un círculo, un hexágono, un cuadrado y un triángulo.</p><p>El castor se mueve de a un casillero por vez: hacia arriba, abajo, derecha o izquierda. No se mueve en diagonal.</p>
+  <h3>Pregunta</h3>
+  <p class="pregunta">¿Cuál es el número mínimo de casilleros que debe recorrer el castor para salir del laberinto (contando el casillero de la salida)?</p>
+  
+</div>
+
+<div class="tablero-marco" role="region" aria-label="Imagen del tablero armado del desafío 8" tabindex="0" data-lectura="l-d8-filas">
+<table class="tablero-grande">
+  <caption>Tablero armado del desafío 8: Laberinto. Las filas van de arriba (1) hacia abajo (6). Los casilleros van de izquierda (1) a derecha (6). La marca está arriba a la izquierda.</caption>
+  <thead><tr><td class="esquina"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="8,8 92,8 8,92" fill="currentColor"/></svg><span class="vh">Marca del tablero</span></td><th scope="col"><span class="vh">Casillero </span>1</th><th scope="col"><span class="vh">Casillero </span>2</th><th scope="col"><span class="vh">Casillero </span>3</th><th scope="col"><span class="vh">Casillero </span>4</th><th scope="col"><span class="vh">Casillero </span>5</th><th scope="col"><span class="vh">Casillero </span>6</th></tr></thead>
+  <tbody><tr><th scope="row"><span class="vh">Fila </span>1</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="38" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Círculo</span><span class="vh">Círculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="82.9,69.0 50.0,88.0 17.1,69.0 17.1,31.0 50.0,12.0 82.9,31.0" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Hexágono</span><span class="vh">Hexágono</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>2</th><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>3</th><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><ellipse cx="50" cy="40" rx="30" ry="26" fill="currentColor"/><circle cx="30" cy="18" r="8" fill="currentColor"/><circle cx="70" cy="18" r="8" fill="currentColor"/><ellipse cx="50" cy="82" rx="18" ry="12" fill="none" stroke="currentColor" stroke-width="6"/><line x1="50" y1="66" x2="50" y2="70" stroke="currentColor" stroke-width="6"/></svg><span class="nom" aria-hidden="true">Castor</span><span class="vh">Castor</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>4</th><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50,8 92,88 8,88" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Triángulo</span><span class="vh">Triángulo</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>5</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>6</th><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect x="14" y="14" width="72" height="72" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Cuadrado</span><span class="vh">Cuadrado</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr></tbody>
+</table>
+</div>
+<div class="macrotipo macrotipo-lista" tabindex="0" role="region" aria-label="Las fichas, fila por fila" data-voz-id="fichas-fila" data-lectura="l-d8-filas"><ul class="filas"><li><strong>Fila 1:</strong> círculo en el casillero 3; hexágono en el casillero 6.</li><li><strong>Fila 2:</strong> obstáculo en el casillero 2; obstáculo en el casillero 3; obstáculo en el casillero 5.</li><li><strong>Fila 3:</strong> obstáculo en el casillero 1; castor en el casillero 3; obstáculo en el casillero 5.</li><li><strong>Fila 4:</strong> obstáculo en el casillero 2; obstáculo en el casillero 3; obstáculo en el casillero 5; triángulo en el casillero 6.</li><li><strong>Fila 5:</strong> obstáculo en el casillero 3; obstáculo en el casillero 5.</li><li><strong>Fila 6:</strong> cuadrado en el casillero 1.</li></ul></div>
+<details class="docentes">
+  <summary>Para docentes: respuesta y sugerencias</summary>
+  <div class="texto-cuerpo">
+    <p><strong>Respuesta correcta:</strong> 4 casilleros. El castor sale por el círculo: derecha, arriba, arriba, izquierda.</p>
+    <p><strong>Sugerencias:</strong></p>
+    <ul><li>Invitá a contar en voz alta cada casillero recorrido.</li><li>El círculo está a dos casilleros hacia arriba, pero una pared bloquea ese camino. Es una buena oportunidad para conversar sobre la diferencia entre «estar cerca» y «poder llegar».</li><li>Aceptá como respuesta correcta que tus estudiantes recorran el camino con el castor mientras cuentan los casilleros.</li><li>Es el desafío más exigente de la guía. Con el tablero tan lleno, conviene explorar con movimientos suaves para mantener cada pieza en su lugar.</li></ul>
+  </div>
+</details></section><section class="contenido" id="c-d9-armar" aria-labelledby="c-d9-armar-t" hidden><h2 id="c-d9-armar-t" tabindex="-1">Desafío 9: Mesa del comedor. Cómo armar el tablero</h2>
+<div class="player" id="a-d9" data-dur="80" data-titulo="Cómo armar el tablero del desafío 9">
+  <p class="player-nombre"><span class="vh">Audio: </span>Cómo armar el tablero del desafío 9 <span class="dur">(1 minuto y 20 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-09-colocacion.mp3"></audio>
+  <details class="texto">
+    <summary>Leer el texto del audio</summary>
+    <div class="texto-cuerpo"><p>Vamos a preparar el tablero para el desafío Mesa del comedor.</p><p>Para este desafío vas a usar cinco fichas personaje. Son cilindros y se reconocen por los puntos que tienen arriba. Hay una ficha con un punto, una con dos puntos, una con tres puntos y una con cuatro puntos. Y una ficha lisa, sin puntos.</p><p>Recordá: la marca del tablero queda en la esquina de arriba, a la izquierda. Las filas se cuentan desde arriba. Los casilleros se cuentan desde la izquierda.</p><p>La ficha con un punto va en la segunda fila, en el casillero tres.</p><p>La ficha lisa, sin puntos, va en la tercera fila, en el casillero tres. Queda justo debajo de la ficha con un punto.</p><p>Ahora vamos a la sexta fila, la última. Ahí van tres fichas, una al lado de la otra.</p><p>La ficha con dos puntos va en el primer casillero.</p><p>La ficha con tres puntos va en el casillero dos.</p><p>Y la ficha con cuatro puntos va en el casillero tres.</p><p>¡Muy bien! El tablero está listo. Ahora podés escuchar el desafío.</p></div>
+  </details>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-09.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero con las indicaciones del audio anterior." tabindex="0" data-voz-id="img-armar" loading="lazy"></figure></section><section class="contenido" id="c-d9-escuchar" aria-labelledby="c-d9-escuchar-t" hidden><h2 id="c-d9-escuchar-t" tabindex="-1">Desafío 9: Mesa del comedor. Escuchar el desafío</h2>
+<div class="player" id="a-d9-enunciado" data-dur="39" data-titulo="Desafío 9: Mesa del comedor">
+  <p class="player-nombre"><span class="vh">Audio: </span>Desafío 9: Mesa del comedor <span class="dur">(39 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-09-enunciado.mp3"></audio>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-09.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero para resolver el desafío escuchado." tabindex="0" data-voz-id="img-escuchar" loading="lazy"></figure></section><section class="contenido" id="c-d9-leer" aria-labelledby="c-d9-leer-t" hidden><h2 id="c-d9-leer-t" tabindex="-1">Desafío 9: Mesa del comedor. Leer el desafío</h2>
+<div class="macrotipo" tabindex="0" role="region" aria-label="Texto del desafío" data-voz-id="texto-desafio" data-lectura="l-d9-texto">
+  <h3>Situación</h3>
+  <p>Ana, Bruno, Clara y David se sentarán alrededor de una mesa redonda. La ficha lisa, sin puntos, representa la mesa.</p><p>David ya está ubicado: es la ficha con un punto. Clara es la ficha con dos puntos, Bruno la ficha con tres puntos y Ana la ficha con cuatro puntos. Están en la fila de abajo.</p><p>Las otras personas se sientan siguiendo estas indicaciones:</p><ul><li>Bruno está a la derecha de Ana.</li><li>David está a la izquierda de Clara.</li></ul><p>Todas las personas están sentadas mirando hacia la mesa. Derecha e izquierda se piensan desde el lugar de cada persona sentada.</p><p>Usá estas indicaciones para descubrir dónde se sienta cada persona.</p>
+  <h3>Pregunta</h3>
+  <p class="pregunta">¿Quién está sentado frente a David?</p>
+  
+</div>
+
+<div class="tablero-marco" role="region" aria-label="Imagen del tablero armado del desafío 9" tabindex="0" data-lectura="l-d9-filas">
+<table class="tablero-grande">
+  <caption>Tablero armado del desafío 9: Mesa del comedor. Las filas van de arriba (1) hacia abajo (6). Los casilleros van de izquierda (1) a derecha (6). La marca está arriba a la izquierda.</caption>
+  <thead><tr><td class="esquina"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="8,8 92,8 8,92" fill="currentColor"/></svg><span class="vh">Marca del tablero</span></td><th scope="col"><span class="vh">Casillero </span>1</th><th scope="col"><span class="vh">Casillero </span>2</th><th scope="col"><span class="vh">Casillero </span>3</th><th scope="col"><span class="vh">Casillero </span>4</th><th scope="col"><span class="vh">Casillero </span>5</th><th scope="col"><span class="vh">Casillero </span>6</th></tr></thead>
+  <tbody><tr><th scope="row"><span class="vh">Fila </span>1</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>2</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="50" r="8" fill="currentColor"/></svg><span class="nom" aria-hidden="true">1 punto</span><span class="vh">Ficha con 1 punto</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>3</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4 6"/></svg><span class="nom" aria-hidden="true">Lisa, sin puntos</span><span class="vh">Ficha lisa, sin puntos</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>4</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>5</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>6</th><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="36" cy="50" r="8" fill="currentColor"/><circle cx="64" cy="50" r="8" fill="currentColor"/></svg><span class="nom" aria-hidden="true">2 puntos</span><span class="vh">Ficha con 2 puntos</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="34" r="8" fill="currentColor"/><circle cx="35" cy="60" r="8" fill="currentColor"/><circle cx="65" cy="60" r="8" fill="currentColor"/></svg><span class="nom" aria-hidden="true">3 puntos</span><span class="vh">Ficha con 3 puntos</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="36" cy="36" r="8" fill="currentColor"/><circle cx="64" cy="36" r="8" fill="currentColor"/><circle cx="36" cy="64" r="8" fill="currentColor"/><circle cx="64" cy="64" r="8" fill="currentColor"/></svg><span class="nom" aria-hidden="true">4 puntos</span><span class="vh">Ficha con 4 puntos</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr></tbody>
+</table>
+</div>
+<div class="macrotipo macrotipo-lista" tabindex="0" role="region" aria-label="Las fichas, fila por fila" data-voz-id="fichas-fila" data-lectura="l-d9-filas"><ul class="filas"><li><strong>Fila 1:</strong> vacía.</li><li><strong>Fila 2:</strong> ficha con 1 punto en el casillero 3.</li><li><strong>Fila 3:</strong> ficha lisa, sin puntos en el casillero 3.</li><li><strong>Fila 4:</strong> vacía.</li><li><strong>Fila 5:</strong> vacía.</li><li><strong>Fila 6:</strong> ficha con 2 puntos en el casillero 1; ficha con 3 puntos en el casillero 2; ficha con 4 puntos en el casillero 3.</li></ul></div>
+<details class="docentes">
+  <summary>Para docentes: respuesta y sugerencias</summary>
+  <div class="texto-cuerpo">
+    <p><strong>Respuesta correcta:</strong> Ana. Clara se sienta a la derecha de David y Bruno a su izquierda.</p>
+    <p><strong>Sugerencias:</strong></p>
+    <ul><li>Las fichas de Clara (2 puntos), Bruno (3 puntos) y Ana (4 puntos) están en la fila de abajo, para ubicarlas en los lugares libres alrededor de la mesa.</li><li>Antes de usar el tablero, proponé vivenciar la situación. Cuatro estudiantes se sientan alrededor de una mesa y comprueban con su cuerpo qué significa estar a la derecha de alguien.</li><li>Como David mira hacia la mesa, su derecha queda hacia la izquierda del tablero. Esta inversión es la principal dificultad del desafío. Para ubicar la derecha y la izquierda de cada persona, se puede apoyar la mano sobre la ficha «mirando» hacia la ficha lisa.</li></ul>
+  </div>
+</details></section><section class="contenido" id="c-d10-armar" aria-labelledby="c-d10-armar-t" hidden><h2 id="c-d10-armar-t" tabindex="-1">Desafío 10: Hora de la merienda. Cómo armar el tablero</h2>
+<div class="player" id="a-d10" data-dur="86" data-titulo="Cómo armar el tablero del desafío 10">
+  <p class="player-nombre"><span class="vh">Audio: </span>Cómo armar el tablero del desafío 10 <span class="dur">(1 minuto y 26 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-10-colocacion.mp3"></audio>
+  <details class="texto">
+    <summary>Leer el texto del audio</summary>
+    <div class="texto-cuerpo"><p>Vamos a preparar el tablero para el desafío Hora de la merienda.</p><p>Antes de empezar, una aclaración. Las fichas son cuerpos geométricos: hay cilindros, cubos y prismas. Pero aquí las vamos a nombrar por la forma plana de su cara de arriba.</p><p>Para este desafío vas a usar seis fichas: el círculo, el triángulo, la estrella y tres fichas de obstáculo, las que tienen forma irregular.</p><p>Recordá: la marca del tablero queda en la esquina de arriba, a la izquierda. Las filas se cuentan desde arriba. Los casilleros se cuentan desde la izquierda.</p><p>Empezamos por la primera fila. Ahí van cuatro fichas, una al lado de la otra.</p><p>El círculo va en el primer casillero.</p><p>El triángulo va en el casillero dos.</p><p>Un obstáculo va en el casillero tres.</p><p>Y la estrella va en el casillero cuatro.</p><p>Ahora vamos a la cuarta fila. Ahí van los otros dos obstáculos.</p><p>Uno en el casillero dos.</p><p>Y otro en el casillero cuatro.</p><p>¡Muy bien! El tablero está listo. Ahora podés escuchar el desafío.</p></div>
+  </details>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-10.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero con las indicaciones del audio anterior." tabindex="0" data-voz-id="img-armar" loading="lazy"></figure></section><section class="contenido" id="c-d10-escuchar" aria-labelledby="c-d10-escuchar-t" hidden><h2 id="c-d10-escuchar-t" tabindex="-1">Desafío 10: Hora de la merienda. Escuchar el desafío</h2>
+<div class="player" id="a-d10-enunciado" data-dur="52" data-titulo="Desafío 10: Hora de la merienda">
+  <p class="player-nombre"><span class="vh">Audio: </span>Desafío 10: Hora de la merienda <span class="dur">(52 segundos)</span></p>
+  <audio class="nativo" controls preload="none" src="audios/desafio-10-enunciado.mp3"></audio>
+</div><figure class="imagen-tablero"><img src="media/tableros/desafio-10.jpg" width="594" height="559" alt="Imagen ilustrativa del tablero para resolver el desafío escuchado." tabindex="0" data-voz-id="img-escuchar" loading="lazy"></figure></section><section class="contenido" id="c-d10-leer" aria-labelledby="c-d10-leer-t" hidden><h2 id="c-d10-leer-t" tabindex="-1">Desafío 10: Hora de la merienda. Leer el desafío</h2>
+<div class="macrotipo" tabindex="0" role="region" aria-label="Texto del desafío" data-voz-id="texto-desafio" data-lectura="l-d10-texto">
+  <h3>Situación</h3>
+  <p>Mariana recibe una merienda todas las tardes. Puede elegir entre cuatro alimentos, que están en la primera fila del tablero: manzana (círculo), pera (triángulo), mango (ficha de obstáculo) y banana (estrella).</p><p>Cada día elige un solo alimento y debe cumplir dos reglas:</p><ol><li>No puede comer mango dos días seguidos.</li><li>Si hoy come banana, mañana tiene que comer manzana o pera.</li></ol><p>En la cuarta fila están los cinco días, de izquierda a derecha: día 1, día 2, día 3, día 4 y día 5.</p><p>Mariana ya decidió que el día 2 y el día 4 comerá mango.</p>
+  <h3>Pregunta</h3>
+  <p class="pregunta">¿Qué alimento puede elegir Mariana para el día 3?</p>
+  
+</div>
+
+<div class="tablero-marco" role="region" aria-label="Imagen del tablero armado del desafío 10" tabindex="0" data-lectura="l-d10-filas">
+<table class="tablero-grande">
+  <caption>Tablero armado del desafío 10: Hora de la merienda. Las filas van de arriba (1) hacia abajo (6). Los casilleros van de izquierda (1) a derecha (6). La marca está arriba a la izquierda.</caption>
+  <thead><tr><td class="esquina"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="8,8 92,8 8,92" fill="currentColor"/></svg><span class="vh">Marca del tablero</span></td><th scope="col"><span class="vh">Casillero </span>1</th><th scope="col"><span class="vh">Casillero </span>2</th><th scope="col"><span class="vh">Casillero </span>3</th><th scope="col"><span class="vh">Casillero </span>4</th><th scope="col"><span class="vh">Casillero </span>5</th><th scope="col"><span class="vh">Casillero </span>6</th></tr></thead>
+  <tbody><tr><th scope="row"><span class="vh">Fila </span>1</th><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="38" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Círculo</span><span class="vh">Círculo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50,8 92,88 8,88" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Triángulo</span><span class="vh">Triángulo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50.0,10.0 60.6,37.4 89.9,39.0 67.1,57.6 74.7,86.0 50.0,70.0 25.3,86.0 32.9,57.6 10.1,39.0 39.4,37.4" fill="currentColor"/></svg><span class="nom" aria-hidden="true">Estrella</span><span class="vh">Estrella</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>2</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>3</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>4</th><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="lleno"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="22,28 46,10 76,20 90,48 74,86 40,90 12,66" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/><path d="M30 40 L60 70 M44 30 L74 60 M26 58 L44 76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg><span class="nom" aria-hidden="true">Obstáculo</span><span class="vh">Obstáculo</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>5</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr><tr><th scope="row"><span class="vh">Fila </span>6</th><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td><td class="vacio"><span class="vh">vacío</span></td></tr></tbody>
+</table>
+</div>
+<div class="macrotipo macrotipo-lista" tabindex="0" role="region" aria-label="Las fichas, fila por fila" data-voz-id="fichas-fila" data-lectura="l-d10-filas"><ul class="filas"><li><strong>Fila 1:</strong> círculo en el casillero 1; triángulo en el casillero 2; obstáculo en el casillero 3; estrella en el casillero 4.</li><li><strong>Fila 2:</strong> vacía.</li><li><strong>Fila 3:</strong> vacía.</li><li><strong>Fila 4:</strong> obstáculo en el casillero 2; obstáculo en el casillero 4.</li><li><strong>Fila 5:</strong> vacía.</li><li><strong>Fila 6:</strong> vacía.</li></ul></div>
+<details class="docentes">
+  <summary>Para docentes: respuesta y sugerencias</summary>
+  <div class="texto-cuerpo">
+    <p><strong>Respuesta correcta:</strong> Manzana o pera. No puede ser mango, porque el día 2 ya comió mango. Tampoco puede ser banana, porque el día 4 tendría que comer manzana o pera, pero come mango.</p>
+    <p><strong>Sugerencias:</strong></p>
+    <ul><li>Proponé tomar cada alimento de la primera fila, colocarlo en el día 3 y revisar si se cumplen las dos reglas.</li><li>Este desafío tiene dos respuestas posibles. Si tus estudiantes nombran una sola, aceptala y preguntá si hay otro alimento que también sirva.</li><li>Antes de empezar, repasá qué pieza representa cada alimento. Trabajá cada regla por separado antes de aplicarlas juntas.</li></ul>
+  </div>
+</details></section></main>
+</div>
+<figure class="dai-final"><img id="dai-final" tabindex="0" src="media/dai-lampara.webp" width="1518" height="435" alt="Imagen: Dai, la castora que representa los desafíos Bebras en Uruguay."></figure>
+<div class="vh" aria-live="polite" id="anuncio"></div>
+</div>
+<!-- Herramienta temporal de respaldo: Control + Alt + D -->
+<script src="audios/voz-imagenes.js"></script>
+<script>(function () {
+  "use strict";
+  var root = document.getElementById("bebras-tangible");
+  if (!root) return;
+  root.classList.add("js");
+  var anuncio = document.getElementById("anuncio");
+  var arbol = document.getElementById("arbol");
+  var main = document.getElementById("contenido");
+
+  /* Desafíos: el texto del desafío va debajo del audio, en «Escuchar el desafío».
+     Se quita «Leer el desafío» del menú, junto con su tablero, las soluciones y la información para docentes. */
+  for (var nd = 1; nd <= 10; nd++) {
+    var leerD = document.getElementById("c-d" + nd + "-leer");
+    var escD = document.getElementById("c-d" + nd + "-escuchar");
+    var tiD = document.getElementById("ti-d" + nd + "-leer");
+    if (leerD && escD) {
+      var txtD = leerD.querySelector(".macrotipo:not(.macrotipo-lista)");
+      var plD = escD.querySelector(".player");
+      if (txtD && plD) plD.parentNode.insertBefore(txtD, plD.nextSibling);
+      leerD.parentNode.removeChild(leerD);
+    }
+    if (tiD) tiD.parentNode.removeChild(tiD);
+    /* El título de «Escuchar el desafío» queda solo con el nombre del desafío */
+    var h2D = escD && escD.querySelector("h2");
+    if (h2D) h2D.textContent = h2D.textContent.replace(/\.\s*Escuchar el desafío\s*$/, "");
+    /* «¿Cómo armar el tablero?» con signos de pregunta, en el menú y en el título */
+    var tlA = document.getElementById("tl-d" + nd + "-armar");
+    if (tlA) tlA.textContent = "¿Cómo armar el tablero?";
+    var h2A = document.getElementById("c-d" + nd + "-armar-t");
+    if (h2A) h2A.textContent = h2A.textContent.replace(/Cómo armar el tablero\s*$/, "¿Cómo armar el tablero?");
+  }
+
+  /* Solo teclado: se ignoran las acciones del mouse y del toque.
+     El clic que genera Enter o la barra espaciadora trae detail 0 y sigue funcionando. */
+  ["mousedown", "mouseup", "dblclick", "auxclick", "contextmenu", "dragstart", "selectstart"].forEach(function (n) {
+    window.addEventListener(n, function (e) { e.preventDefault(); e.stopPropagation(); }, true);
+  });
+  window.addEventListener("click", function (e) {
+    if (e.detail !== 0) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); }
+  }, true);
+
+  function anunciar(t) {
+    anuncio.textContent = "";
+    setTimeout(function () { anuncio.textContent = t; }, 60);
+  }
+  function guardar(k, v) { try { localStorage.setItem("bebras-" + k, v); } catch (e) {} }
+  function leer(k) { try { return localStorage.getItem("bebras-" + k); } catch (e) { return null; } }
+  function arr(x) { return Array.prototype.slice.call(x); }
+  ["voz", "tam2", "contraste"].forEach(function (k) { try { localStorage.removeItem("bebras-" + k); } catch (e) {} });
+
+  /* ---------- Voz guía: audios grabados con la voz de Casilda (carpeta audios/voz) ---------- */
+  var vozActiva = true;
+  var vozAudio = new Audio();
+  vozAudio.preload = "auto";
+  var ultimoDicho = null, ultimoMomento = 0, silenciarFoco = false, colaVoz = [];
+  var cortador = null;
+  /* Segundo desde el que empieza cada audio de la voz guía (para saltear la palabra «sección») */
+  var INICIO_VOZ = { "audios/voz/sec-que-es.mp3": 0.892, "audios/voz/sec-antes.mp3": 1.092, "audios/voz/sec-desafios.mp3": 1.0, "audios/01-tablero.mp3": 5, "audios/00-bienvenida.mp3": 18 };
+  /* cortarEn: segundo en que se corta el audio (se usa en la descripción de Dai, que termina después de «Uruguay») */
+  /* En los desafíos, mientras suena el reproductor no suena ninguna otra voz (ni la lectura del texto ni la voz guía) */
+  function reproductorSonando() {
+    if (typeof abierto === "undefined" || !abierto) return false;
+    return Array.prototype.some.call(abierto.panel.querySelectorAll(".player audio, video"), function (m) { return !m.paused && !m.ended; });
+  }
+  function sonar(ruta, alTerminar, cortarEn) {
+    if (reproductorSonando()) return null;
+    try {
+      clearInterval(cortador);
+      callarHabla();
+      colaVoz = [];
+      vozAudio.onended = alTerminar || null;
+      if (cortarEn) {
+        cortador = setInterval(function () {
+          if (vozAudio.currentTime >= cortarEn) {
+            clearInterval(cortador);
+            vozAudio.onended = null;
+            vozAudio.pause();
+            if (alTerminar) alTerminar();
+          }
+        }, 25);
+      }
+      vozAudio.pause();
+      var ini = INICIO_VOZ[ruta];
+      vozAudio.src = ini ? ruta + "#t=" + ini : ruta;
+      var pr = vozAudio.play();
+      if (pr && pr.catch) pr.catch(function () {});
+      return pr;
+    } catch (e) { return null; }
+  }
+  function decir(id, forzar) {
+    if ((!vozActiva && !forzar) || !id) return;
+    var ahora = Date.now();
+    if (id === ultimoDicho && ahora - ultimoMomento < 1200) return;
+    ultimoDicho = id; ultimoMomento = ahora;
+    sonar("audios/voz/" + id + ".mp3");
+  }
+  function leerEnVoz(id) { ultimoDicho = null; return sonar("audios/lectura/" + id + ".mp3"); }
+  function lecturaSonando() { return !vozAudio.paused && /\/lectura\//.test(vozAudio.src); }
+  function callarVoz() { try { vozAudio.pause(); } catch (e) {} callarHabla(); }
+  /* Descripción en voz de las imágenes «Ver imagen del tablero» y «Ver fichas» (voz del navegador) */
+  function callarHabla() { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  function hablar(t) {
+    try {
+      var s = window.speechSynthesis; s.cancel();
+      var u = new SpeechSynthesisUtterance(t); u.lang = "es-UY"; u.rate = 0.95;
+      var vs = s.getVoices().filter(function (v) { return /^es/i.test(v.lang); });
+      if (vs.length) u.voice = vs.filter(function (v) { return /es[-_](UY|AR)/i.test(v.lang); })[0] || vs.filter(function (v) { return /es[-_](419|MX|US)/i.test(v.lang); })[0] || vs[0];
+      s.speak(u);
+    } catch (e) {}
+  }
+  function vozDe(el) {
+    if (el.hasAttribute("data-voz-id")) return el.getAttribute("data-voz-id");
+    if (el.tagName === "SUMMARY") {
+      var t = el.textContent.trim();
+      if (/^Leer el texto del audio/.test(t)) return "texto-audio";
+      if (/^Para docentes/.test(t)) return "docentes";
+    }
+    if (el.classList && el.classList.contains("tablero-marco")) return "imagen-tablero";
+    return null;
+  }
+  var SEL_VOZ = "[role='treeitem'], button, summary, video, img[tabindex], [tabindex='0'], img[data-voz-id]";
+  /* Botones del menú: su nombre y después «Presioná Enter para ingresar y Escape para salir» */
+  function decirConInstrucciones(id) {
+    if (!vozActiva || !id) return;
+    if (id === ultimoDicho && Date.now() - ultimoMomento < 1200) return;
+    ultimoDicho = id; ultimoMomento = Date.now();
+    sonar("audios/voz/" + id + ".mp3", function () { sonar("audios/voz/enter-escape.mp3"); });
+  }
+  root.addEventListener("focusin", function (e) {
+    if (silenciarFoco) { silenciarFoco = false; return; }
+    /* Al moverse a otro lugar, se detiene lo que estaba sonando: va a empezar lo que corresponde al nuevo lugar */
+    /* En los desafíos, moverse dentro de la página no detiene el audio (se detiene con la barra espaciadora),
+       y mientras suena no se superpone la voz guía */
+    var enPagina = abierto && abierto.panel.contains(e.target);
+    if (enPagina) {
+      if (arr(abierto.panel.querySelectorAll("audio, video")).some(function (m) { return !m.paused && !m.ended; })) return;
+    } else {
+      arr(root.querySelectorAll("audio, video")).forEach(function (m) { if (!m.paused) { m.dataset.silencio = "1"; m.pause(); } });
+    }
+    if (e.target.id === "titulo") { presentar(); return; }
+    if (e.target.id === "dai-final") { ultimoDicho = null; sonar("audios/voz/castor.mp3", null, 4.9); return; }
+    var el = e.target.closest ? e.target.closest(SEL_VOZ) : null;
+    if (!el || !root.contains(el)) return;
+    if (el.getAttribute("role") === "treeitem") { decirConInstrucciones(vozDe(el)); return; }
+    if (el.classList.contains("btn-mayus") || el.classList.contains("lupa")) return; // Ampliar y Mayúsculas, sin voz
+    if (el.hasAttribute("data-decir")) {
+      if (vozActiva) {
+        var k = /fichas/.test(el.getAttribute("data-figura")) ? "fichas" : "tablero";
+        ultimoDicho = null;
+        if (window.VOZ_IMAGENES && window.VOZ_IMAGENES[k]) sonar(window.VOZ_IMAGENES[k]);
+        else { try { vozAudio.pause(); } catch (e2) {} hablar(el.getAttribute("data-decir")); }
+      }
+      return;
+    }
+    decir(vozDe(el));
+  });
+  /* (sin voz al pasar el mouse: solo teclado) */
+
+  /* ---------- Medios: uno a la vez ---------- */
+  function pausarDentro(el) {
+    arr(el.querySelectorAll("audio, video")).forEach(function (m) { if (!m.paused) m.pause(); });
+  }
+  root.addEventListener("play", function (e) {
+    arr(root.querySelectorAll("audio, video")).forEach(function (m) { if (m !== e.target && !m.paused) m.pause(); });
+    callarVoz();
+  }, true);
+
+  function item(id) { return document.getElementById("ti-" + id); }
+  var ACCIONES = {};
+
+  /* ---------- Menú en árbol ----------
+     Flecha arriba/abajo: moverse. Enter (o flecha derecha): entrar. Escape (o flecha izquierda): salir. */
+  var items = arr(arbol.querySelectorAll("[role='treeitem']"));
+  function visibles() {
+    return items.filter(function (it) {
+      var p = it.parentNode.closest("[role='treeitem']");
+      while (p) { if (p.getAttribute("aria-expanded") !== "true") return false; p = p.parentNode.closest("[role='treeitem']"); }
+      return true;
+    });
+  }
+  function padre(it) { return it.parentNode.closest("[role='treeitem']"); }
+  function hijos(it) { var g = it.querySelector(":scope > [role='group']"); return g ? arr(g.querySelectorAll(":scope > [role='treeitem']")) : []; }
+  function hermanos(it) { var g = it.parentNode; return arr(g.querySelectorAll(":scope > [role='treeitem']")); }
+  var actual = items[0];
+  function enfocar(it) {
+    items.forEach(function (x) { x.tabIndex = -1; });
+    it.tabIndex = 0; actual = it; it.focus();
+  }
+  items[0].tabIndex = 0;
+
+  function expandir(it, abrir) {
+    it.setAttribute("aria-expanded", abrir ? "true" : "false");
+    if (!abrir) {
+      arr(it.querySelectorAll("[aria-expanded='true']")).forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
+      if (abierto && it.contains(abierto.item)) cerrarContenido(false);
+    }
+  }
+  function colapsarTodo() {
+    items.forEach(function (x) { if (x.hasAttribute("aria-expanded")) x.setAttribute("aria-expanded", "false"); });
+    cerrarContenido(false);
+  }
+
+  /* Contenidos: se ven solo al entrar con Enter */
+  var abierto = null; // {item, panel}
+  function cerrarContenido(volver) {
+    if (!abierto) return;
+    pausarDentro(abierto.panel);
+    callarVoz();
+    abierto.panel.hidden = true;
+    root.classList.add("inicio");
+    abierto.item.removeAttribute("aria-current");
+    var it = abierto.item;
+    abierto = null;
+    if (volver) enfocar(it);
+  }
+  function enfocables(panel) {
+    return arr(panel.querySelectorAll("button, summary, video, [tabindex='0']")).filter(function (el) {
+      /* Lo que está dentro de «Leer el texto del audio» cerrado no se ve: las flechas lo saltean */
+      if (el.tagName !== "SUMMARY" && el.closest("details:not([open])")) return false;
+      return el.offsetParent !== null || el.tagName === "VIDEO";
+    });
+  }
+  function abrirContenido(it, enfocarDentro) {
+    var panel = document.getElementById(it.getAttribute("data-abre"));
+    if (!panel) return;
+    if (abierto && abierto.panel !== panel) cerrarContenido(false);
+    panel.hidden = false;
+    root.classList.remove("inicio");
+    it.setAttribute("aria-current", "true");
+    abierto = { item: it, panel: panel };
+    actualizarHash(it);
+    if (enfocarDentro) {
+      /* El foco queda en el primer botón o texto de la página; el audio, video o lectura igual empieza solo */
+      var todosF = enfocables(panel);
+      var f = todosF.filter(function (x) { return !x.classList.contains("lupa") && !x.classList.contains("btn-mayus"); })[0] || panel.querySelector("h2");
+      var primeroF = todosF[0] || f;
+      if (primeroF) { silenciarFoco = true; primeroF.focus(); silenciarFoco = false; }
+      window.scrollTo(0, 0);
+      arrancar(f);
+    }
+  }
+  /* Al entrar, lo que hay adentro empieza solo: audio, video o lectura */
+  function arrancar(el) {
+    if (!el) return;
+    if (el.classList.contains("play")) { el.click(); return; }
+    if (el.tagName === "VIDEO") { callarVoz(); var p = el.play(); if (p && p.catch) p.catch(function () {}); return; }
+    if (el.hasAttribute("data-lectura")) leerEnVoz(el.getAttribute("data-lectura"));
+  }
+
+  function activar(it) {
+    if (it.getAttribute("aria-disabled") === "true" && it.getAttribute("data-accion")) { ACCIONES[it.getAttribute("data-accion")](); return; }
+    if (it.hasAttribute("aria-expanded")) {
+      var abre = it.getAttribute("aria-expanded") !== "true";
+      // al entrar en una opción, se cierran sus hermanas para que solo se vea lo elegido
+      if (abre) hermanos(it).forEach(function (h) { if (h !== it && h.hasAttribute("aria-expanded")) expandir(h, false); });
+      expandir(it, abre);
+      if (abre) { var hs = hijos(it); if (hs[0]) enfocar(hs[0]); actualizarHash(it); }
+      return;
+    }
+    if (it.hasAttribute("data-abre")) { abrirContenido(it, true); return; }
+    var acc = it.getAttribute("data-accion");
+    if (acc && ACCIONES[acc]) ACCIONES[acc]();
+  }
+
+  arbol.addEventListener("keydown", function (e) {
+    var it = e.target.closest("[role='treeitem']");
+    if (!it || e.target !== it) return;
+    var vs = visibles(), i = vs.indexOf(it);
+    switch (e.key) {
+      case "ArrowDown": if (i < vs.length - 1) enfocar(vs[i + 1]); else document.getElementById("dai-final").focus(); break;
+      case "ArrowUp": if (i > 0) enfocar(vs[i - 1]); else { titulo.focus(); } break;
+      case "Home": enfocar(vs[0]); break;
+      case "End": enfocar(vs[vs.length - 1]); break;
+      case "Enter": case " ": case "ArrowRight":
+        if (e.key === "ArrowRight" && !it.hasAttribute("aria-expanded") && !it.hasAttribute("data-abre")) return;
+        activar(it); break;
+      case "Escape": case "Esc": case "ArrowLeft":
+        if (it.getAttribute("aria-expanded") === "true") { expandir(it, false); }
+        else { var p = padre(it); if (p) { expandir(p, false); enfocar(p); } }
+        break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+
+  /* Dentro de un contenido: flechas arriba/abajo entre elementos, Enter activa, Escape vuelve al menú */
+  main.addEventListener("keydown", function (e) {
+    if (!abierto) return;
+    if (e.key === "Escape" || e.key === "Esc") { e.preventDefault(); cerrarContenido(true); return; }
+    var t = e.target;
+    if (t.hasAttribute && t.hasAttribute("data-lectura")) {
+      if (e.key === "Enter") { e.preventDefault(); leerEnVoz(t.getAttribute("data-lectura")); return; }
+      if (e.key === " ") { e.preventDefault(); if (lecturaSonando()) vozAudio.pause(); else if (/\/lectura\//.test(vozAudio.src)) { var p = vozAudio.play(); if (p && p.catch) p.catch(function () {}); } else leerEnVoz(t.getAttribute("data-lectura")); return; }
+    }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    var fs = enfocables(abierto.panel), i = fs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var j = e.key === "ArrowDown" ? i + 1 : i - 1;
+    if (j < 0 || j >= fs.length) return;
+    e.preventDefault(); fs[j].focus();
+  });
+  /* Imágenes de los desafíos: Enter las agranda, Escape las devuelve al tamaño normal */
+  main.addEventListener("keydown", function (e) {
+    var im = e.target;
+    if (!im.matches || !im.matches(".imagen-tablero img")) return;
+    var fig = im.parentNode, grande = fig.classList.contains("grande");
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault(); e.stopPropagation();
+      if (!grande) { fig.classList.add("grande"); anunciar("Imagen agrandada. Escape para volver al tamaño normal."); }
+    } else if ((e.key === "Escape" || e.key === "Esc") && grande) {
+      e.preventDefault(); e.stopPropagation();
+      fig.classList.remove("grande"); anunciar("Imagen en tamaño normal.");
+    } else if (grande && /^Arrow/.test(e.key)) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  main.addEventListener("focusout", function (e) {
+    var f = e.target.closest ? e.target.closest(".imagen-tablero") : null;
+    if (f) f.classList.remove("grande");
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Escape" || e.key === "Esc") && abierto && !main.contains(document.activeElement) && !arbol.contains(document.activeElement)) cerrarContenido(true);
+  });
+
+  function actualizarHash() {}
+
+  /* ---------- Al abrir la página: el foco en el título, «Bebras Tangible» y las instrucciones ---------- */
+  var titulo = document.getElementById("titulo");
+  try { if (location.hash) history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  function presentar() {
+    sonar("audios/lectura/titulo.mp3", function () { sonar("audios/lectura/instrucciones.mp3"); });
+  }
+  var presentado = false;
+  function intentarPresentar() {
+    var pr = sonar("audios/lectura/titulo.mp3", function () { sonar("audios/lectura/instrucciones.mp3"); });
+    if (pr && pr.then) pr.then(function () { presentado = true; }, function () {});
+    else presentado = true;
+  }
+  function ponerEnTitulo() { silenciarFoco = true; try { window.focus(); } catch (e) {} titulo.focus(); silenciarFoco = false; }
+  ponerEnTitulo();
+  intentarPresentar();
+  window.addEventListener("load", function () { if (document.activeElement === document.body) ponerEnTitulo(); });
+  /* Si el navegador no deja sonar antes de una tecla, la presentación suena con la primera */
+  function primeraInteraccion(e) {
+    document.removeEventListener("keydown", primeraInteraccion, true);
+    if (presentado) return;
+    presentado = true;
+    if (document.activeElement === titulo && !(e.key && /^Arrow|^Enter$|^Escape$|^Tab$/.test(e.key))) presentar();
+  }
+  document.addEventListener("keydown", primeraInteraccion, true);
+  /* «Ver imagen del tablero» y «Ver fichas»: Enter muestra la imagen grande y la describe en voz; Escape vuelve al botón */
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".ver-imagen") : null;
+    if (!b) return;
+    var fig = document.getElementById(b.getAttribute("data-figura"));
+    if (!fig) return;
+    var img = fig.querySelector("img");
+    fig.classList.add("grande");
+    silenciarFoco = true; img.focus(); silenciarFoco = false;
+    describirImagen(img);
+  });
+  /* Al abrir la imagen suena el audio de su sección: «Cómo usar el tablero» o «Las fichas» */
+  function describirImagen(img) {
+    /* Fichas: el fragmento de «¿Cómo jugar?» que va del segundo 18 al 32. Tablero: «Cómo usar el tablero» desde el segundo 5 */
+    if (/fichas/.test(img.getAttribute("src"))) sonar("audios/00-bienvenida.mp3", null, 32);
+    else sonar("audios/01-tablero.mp3");
+  }
+  window.addEventListener("keydown", function (e) {
+    var t = e.target, fig = t.closest ? t.closest(".solo-grande") : null;
+    if (!fig) return;
+    if (e.key === "Escape" || e.key === "Esc") {
+      e.preventDefault(); e.stopPropagation();
+      fig.classList.remove("grande"); callarVoz();
+      var b = root.querySelector('.ver-imagen[data-figura="' + fig.id + '"]');
+      if (b) { silenciarFoco = true; b.focus(); silenciarFoco = false; }
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault(); e.stopPropagation(); describirImagen(t);
+    } else if (/^Arrow|^Tab$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  /* Dai al final: flecha arriba vuelve al menú; Enter repite la descripción */
+  var daiFinal = document.getElementById("dai-final");
+  daiFinal.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowUp") { e.preventDefault(); var vs = visibles(); enfocar(vs[vs.length - 1]); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sonar("audios/voz/castor.mp3", null, 4.9); }
+  });
+  titulo.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); enfocar(items[0]); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); presentar(); }
+  });
+
+  /* ---------- Reproductores: Reproducir y Volver a empezar ----------
+     Flecha derecha/izquierda: avanzar o retroceder 5 segundos. Barra espaciadora: detener o reproducir. */
+  function mmss(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
+  }
+  function enPalabras(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    var m = Math.floor(s / 60), r = s % 60, out = [];
+    if (m) out.push(m + (m === 1 ? " minuto" : " minutos"));
+    if (r || !m) out.push(r + (r === 1 ? " segundo" : " segundos"));
+    return out.join(" y ");
+  }
+  arr(root.querySelectorAll(".player")).forEach(function (pl) {
+    var audio = pl.querySelector("audio");
+    var nombre = pl.getAttribute("data-titulo");
+    var durDato = parseFloat(pl.getAttribute("data-dur")) || 0;
+    var inicio = parseFloat(pl.getAttribute("data-inicio")) || 0; // segundo desde el que empieza el audio
+    var fin = parseFloat(pl.getAttribute("data-fin")) || 0; // segundo en el que termina el audio (si se corta antes)
+    audio.removeAttribute("controls");
+    var pendiente = null, avisoPos = null;
+
+    var ayudaId = pl.id + "-teclas";
+    var controles = document.createElement("div");
+    controles.className = "controles";
+    controles.setAttribute("role", "application");
+    controles.setAttribute("aria-label", "Audio: " + nombre);
+    function boton(txt, cls, voz, fn) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = txt; if (cls) b.className = cls;
+      b.setAttribute("data-voz-id", voz);
+      b.setAttribute("aria-describedby", ayudaId);
+      b.addEventListener("click", fn);
+      controles.appendChild(b);
+      return b;
+    }
+    var bPlay = boton("Reproducir", "play", "reproducir", function () { if (audio.paused) reproducir(); else audio.pause(); });
+    var esDesafioPl = /^a-d\d+/.test(pl.id);
+    if (pl.id !== "a-ayuda" && pl.id !== "a-bienvenida" && !esDesafioPl) boton("Volver a empezar", "", "reiniciar", function () { irA(0); reproducir(); });
+
+    var teclas = document.createElement("p");
+    teclas.id = ayudaId; teclas.className = "vh";
+    teclas.textContent = "Flecha derecha avanza, flecha izquierda retrocede. Barra espaciadora detiene o reproduce. Escape vuelve al menú.";
+
+    var pos = document.createElement("div");
+    pos.className = "posicion"; pos.setAttribute("aria-hidden", "true");
+    var barra = document.createElement("div"); barra.className = "barra";
+    var relleno = document.createElement("div"); relleno.className = "barra-relleno";
+    barra.appendChild(relleno);
+    var tiempo = document.createElement("span"); tiempo.className = "tiempo";
+    pos.appendChild(barra); pos.appendChild(tiempo);
+
+    var error = document.createElement("p");
+    error.className = "error"; error.hidden = true;
+    error.textContent = "No se pudo cargar este audio. Probá de nuevo más tarde.";
+
+    var ref = pl.querySelector(".player-nombre");
+    if (esDesafioPl) ref.classList.add("vh"); // en los desafíos el nombre y la duración quedan solo para lectores de pantalla
+    ref.parentNode.insertBefore(controles, ref.nextSibling);
+    controles.parentNode.insertBefore(teclas, controles.nextSibling);
+    teclas.parentNode.insertBefore(pos, teclas.nextSibling);
+    pos.parentNode.insertBefore(error, pos.nextSibling);
+
+    function duracion() { if (fin) return fin; return isFinite(audio.duration) && audio.duration > 0 ? audio.duration : durDato; }
+    function pintar(c) {
+      var d = duracion();
+      c = c === undefined ? (audio.currentTime || 0) : c;
+      relleno.style.width = (d ? Math.min(100, c / d * 100) : 0) + "%";
+      tiempo.textContent = mmss(c) + " / " + mmss(d);
+    }
+    function irA(s) {
+      var d = duracion();
+      s = Math.max(inicio, Math.min(d || s, s));
+      if (audio.readyState < 1) { pendiente = s; audio.preload = "metadata"; audio.load(); }
+      else audio.currentTime = s;
+      pintar(s);
+      return s;
+    }
+    function mover(delta) {
+      var s = irA((pendiente !== null ? pendiente : audio.currentTime || 0) + delta);
+      clearTimeout(avisoPos);
+      avisoPos = setTimeout(function () { anunciar(enPalabras(s) + " de " + enPalabras(duracion())); }, 700);
+    }
+    function reproducir() {
+      error.hidden = true;
+      if (inicio && (pendiente !== null ? pendiente : audio.currentTime || 0) < inicio) irA(inicio);
+      if (fin && (audio.currentTime || 0) >= fin - 0.1) irA(inicio);
+      var pr = audio.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    }
+    controles.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); mover(5); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); e.stopPropagation(); mover(-5); }
+      else if (e.key === " " || e.key === "Spacebar") { e.preventDefault(); if (audio.paused) reproducir(); else audio.pause(); }
+    });
+    controles.addEventListener("keyup", function (e) { if (e.key === " " || e.key === "Spacebar") e.preventDefault(); });
+    pl._mover = mover;
+    pl._alternar = function () { if (audio.paused) reproducir(); else audio.pause(); };
+
+    audio.addEventListener("loadedmetadata", function () {
+      if (pendiente !== null) { audio.currentTime = pendiente; pendiente = null; }
+      pintar();
+    });
+    /* El corte se revisa cada 40 ms para que no se escuche nada después del segundo de fin */
+    if (fin) {
+      var vigia = null;
+      audio.addEventListener("play", function () {
+        clearInterval(vigia);
+        vigia = setInterval(function () {
+          if (audio.paused) { clearInterval(vigia); return; }
+          if (audio.currentTime >= fin) {
+            clearInterval(vigia);
+            audio.dataset.silencio = "1"; audio.pause(); audio.currentTime = fin;
+            anunciar("Terminó el audio: " + nombre);
+          }
+        }, 40);
+      });
+    }
+    audio.addEventListener("timeupdate", function () {
+      if (fin && audio.currentTime >= fin && !audio.paused) {
+        audio.dataset.silencio = "1"; audio.pause(); audio.currentTime = fin;
+        anunciar("Terminó el audio: " + nombre);
+      }
+      pintar();
+    });
+    audio.addEventListener("play", function () { bPlay.textContent = "Detener"; bPlay.setAttribute("data-voz-id", "detener"); });
+    audio.addEventListener("pause", function () {
+      bPlay.textContent = "Reproducir"; bPlay.setAttribute("data-voz-id", "reproducir");
+      if (audio.dataset.silencio) delete audio.dataset.silencio;
+      else if (!audio.ended) anunciar("Audio detenido");
+    });
+    audio.addEventListener("ended", function () { anunciar("Terminó el audio: " + nombre); });
+    audio.addEventListener("error", function () { error.hidden = false; anunciar(error.textContent); });
+    pintar();
+  });
+
+  /* ---------- Todo entra en la pantalla, sin desplazarse ----------
+     El menú y el contenido abierto se achican (zoom) hasta caber en lo que queda de la pantalla debajo del título.
+     La lupa muestra ese contenido en grande; Escape vuelve. */
+  var nav = root.querySelector(".menu");
+  var ampliada = null, pendienteAjuste = false;
+  function caber(el) {
+    if (!el) return;
+    if (el.classList.contains("ampliado") || el.querySelector(".imagen-tablero.grande, .ampliado")) { el.style.zoom = ""; return; }
+    el.style.zoom = "";
+    var maxH = window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - 16;
+    if (maxH < 120) maxH = 120;
+    function entra(z) { el.style.zoom = z; return el.getBoundingClientRect().height <= maxH; }
+    if (entra(1)) return;
+    var lo = 0.2, hi = 1;
+    for (var i = 0; i < 12; i++) { var m = (lo + hi) / 2; if (entra(m)) lo = m; else hi = m; }
+    el.style.zoom = lo;
+  }
+  function ajustar() {
+    if (pendienteAjuste) return;
+    pendienteAjuste = true;
+    requestAnimationFrame(function () {
+      pendienteAjuste = false;
+      var y = window.scrollY;
+      window.scrollTo(0, 0);
+      if (nav) nav.style.zoom = ""; // el menú mantiene siempre su tamaño; si no entra, la página sigue al foco
+      if (abierto) abierto.panel.style.zoom = ""; // todas las páginas con el mismo tamaño de letra: no se achican
+      window.scrollTo(0, y);
+    });
+  }
+  window.addEventListener("resize", ajustar);
+  root.addEventListener("load", ajustar, true);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
+  new MutationObserver(ajustar).observe(root, { attributes: true, subtree: true, attributeFilter: ["aria-expanded", "hidden", "open", "class"] });
+  ajustar();
+
+  var LUPA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="15" y1="15" x2="21.5" y2="21.5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><line x1="6.6" y1="10" x2="13.4" y2="10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><line x1="10" y1="6.6" x2="10" y2="13.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  arr(root.querySelectorAll("section.contenido")).forEach(function (sec) {
+    /* En el video, Ampliar va junto a «Lo que dice el video» y agranda solo el texto */
+    /* Ampliar y Mayúsculas van solo en el encabezado de cada cuadro de texto, uno al lado del otro */
+    arr(sec.querySelectorAll(".texto-bloque, .macrotipo:not(.macrotipo-lista), details .texto-cuerpo")).forEach(ponerBotones);
+  });
+  function ponerBotones(objetivo) {
+    var w = document.createElement("div");
+    w.className = "caja-cabecera";
+    objetivo.parentNode.insertBefore(w, objetivo);
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "lupa";
+    b.setAttribute("aria-label", "Ampliar texto. Tecla A.");
+    b.innerHTML = LUPA_SVG + '<span aria-hidden="true">Ampliar (A)</span>';
+    w.appendChild(b);
+    b._objetivo = objetivo;
+    b.addEventListener("click", function () { ampliar(objetivo, b); });
+    /* Debajo de Ampliar: Mayúsculas (tecla M) pasa toda la letra del recurso a mayúsculas */
+    var mb = document.createElement("button");
+    mb.type = "button"; mb.className = "btn-mayus";
+    etiquetaMayus(mb, root.classList.contains("mayus"));
+    w.appendChild(mb);
+    mb.addEventListener("click", alternarMayus);
+    /* Flechas izquierda y derecha pasan de un botón al otro */
+    w.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault(); e.stopPropagation();
+      (document.activeElement === b ? mb : b).focus();
+    });
+  }
+  /* Mayúsculas: el botón o la tecla M pasan toda la letra a mayúsculas y la vuelven a la normal */
+  /* Con la letra en mayúsculas el botón dice «Minúsculas», y al revés */
+  function etiquetaMayus(btn, on) {
+    var txt = on ? "Minúsculas" : "Mayúsculas";
+    btn.setAttribute("aria-label", txt + ". Tecla M.");
+    btn.innerHTML = '<span class="mayus-icono" aria-hidden="true">' + (on ? "ab" : "AB") + '</span><span aria-hidden="true">' + txt + ' (M)</span>';
+  }
+  function alternarMayus() {
+    var on = !root.classList.contains("mayus");
+    root.classList.toggle("mayus", on);
+    arr(root.querySelectorAll(".btn-mayus")).forEach(function (x) { etiquetaMayus(x, on); });
+    anunciar(on ? "Mayúsculas activadas" : "Mayúsculas desactivadas");
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key !== "m" && e.key !== "M") return;
+    var t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
+    e.preventDefault();
+    alternarMayus();
+  });
+  /* Cada vez que se presiona A la letra crece un nivel, hasta tres */
+  function subirNivel() {
+    var a = ampliada;
+    if (!a) return;
+    if (a.nivel >= 3) { anunciar("Ya está en el tamaño más grande. Escape para volver."); return; }
+    a.sec.classList.remove("nivel-" + a.nivel);
+    a.nivel++;
+    a.sec.classList.add("nivel-" + a.nivel);
+    anunciar("Ampliación " + a.nivel + " de 3.");
+  }
+  function ampliar(sec, b) {
+    ampliada = { sec: sec, lupa: b, nivel: 1 };
+    sec.classList.add("ampliado", "nivel-1");
+    sec.style.zoom = "";
+    sec.scrollTop = 0;
+    var f = enfocables(sec).filter(function (x) { return !x.classList.contains("lupa") && !x.classList.contains("btn-mayus"); })[0] || (sec.hasAttribute("tabindex") ? sec : (sec.querySelector("h2") || (sec.setAttribute("tabindex", "-1"), sec)));
+    if (f) f.focus();
+    anunciar("Vista ampliada. Escape para volver.");
+  }
+  function reducir() {
+    if (!ampliada) return;
+    var a = ampliada; ampliada = null;
+    a.sec.classList.remove("ampliado", "nivel-1", "nivel-2", "nivel-3");
+    ajustar();
+    a.lupa.focus();
+  }
+  /* Tecla A (o +): amplía el contenido abierto desde cualquier lugar de la página */
+  document.addEventListener("keydown", function (e) {
+    if (!abierto || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key !== "a" && e.key !== "A" && e.key !== "+") return;
+    if (ampliada) { e.preventDefault(); subirNivel(); return; }
+    var t = e.target;
+    if (t.closest && t.closest(".imagen-tablero.grande")) return;
+    var b = arr(abierto.panel.querySelectorAll(".lupa")).filter(function (x) { return x.offsetParent !== null && !x.closest("details:not([open])"); })[0];
+    if (!b) return;
+    e.preventDefault();
+    ampliar(b._objetivo || abierto.panel, b);
+  });
+  window.addEventListener("keydown", function (e) {
+    if (!ampliada || (e.key !== "Escape" && e.key !== "Esc")) return;
+    var t = e.target;
+    if (t.closest && t.closest(".imagen-tablero.grande, .solo-grande")) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    reducir();
+  }, true);
+
+  /* El audio de la página se maneja con las mismas teclas desde cualquier lugar del contenido:
+     flecha derecha avanza, flecha izquierda retrocede, barra espaciadora detiene o reproduce */
+  main.addEventListener("keydown", function (e) {
+    if (!abierto || e.ctrlKey || e.metaKey || e.altKey) return;
+    var pl = abierto.panel.querySelector(".player");
+    if (!pl || !pl._mover) return;
+    var t = e.target;
+    if (t.closest(".controles") || t.tagName === "VIDEO" || t.tagName === "BUTTON" || t.tagName === "SUMMARY" ||
+        t.hasAttribute("data-lectura") || t.closest(".imagen-tablero") || t.closest(".ampliado")) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); pl._mover(5); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); pl._mover(-5); }
+    else if (e.key === " " || e.key === "Spacebar") { e.preventDefault(); pl._alternar(); }
+  });
+
+  /* En los desafíos, la barra espaciadora detiene o reproduce el audio desde cualquier lugar de la página */
+  main.addEventListener("keydown", function (e) {
+    if (!abierto) return;
+    if (e.key !== " " && e.key !== "Spacebar") return;
+    if (e.target.tagName === "VIDEO") return; // el video se maneja con su propia barra espaciadora
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest && e.target.closest(".controles")) return; // ahí ya lo maneja el reproductor
+    var pl = abierto.panel.querySelector(".player");
+    if (!pl || !pl._alternar) return;
+    e.preventDefault(); e.stopPropagation();
+    pl._alternar();
+  }, true);
+
+  /* ---------- Flechas arriba y abajo dentro de una página ----------
+     Se atienden antes que cualquier otra cosa, así ningún otro control las puede frenar.
+     Si el foco quedó fuera de la lista, la flecha lleva al primero o al último elemento.
+     Arriba de todo, la flecha hacia arriba muestra el título de la página. */
+  window.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowUp" && e.key !== "ArrowDown" && e.key !== "Up" && e.key !== "Down") return;
+    if (ampliada) { e.stopImmediatePropagation(); return; } // en la vista ampliada las flechas desplazan el texto
+    if (!abierto || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = document.activeElement;
+    if (t && t.closest && (t.closest(".imagen-tablero.grande") || t.closest(".solo-grande") || arbol.contains(t) || t.id === "dai-final")) return;
+    var abajo = e.key === "ArrowDown" || e.key === "Down";
+    var fs = enfocables(abierto.panel);
+    if (!fs.length) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var i = fs.indexOf(t), j;
+    if (i < 0) j = abajo ? 0 : fs.length - 1;
+    else j = abajo ? i + 1 : i - 1;
+    if (j < 0) { window.scrollTo(0, 0); return; }
+    if (j >= fs.length) return;
+    var el = fs[j];
+    try { el.focus({ preventScroll: true }); } catch (e2) { el.focus(); }
+    var r = el.getBoundingClientRect();
+    if (j === 0) window.scrollTo(0, 0);
+    else if (r.top < 0 || r.height > window.innerHeight * 0.8) el.scrollIntoView({ block: "start" });
+    else if (r.bottom > window.innerHeight) el.scrollIntoView({ block: "end" });
+  }, true);
+
+  /* ---------- Altura para incrustar en un iframe ---------- */
+  function avisarAltura() {
+    try { window.parent.postMessage({ tipo: "bebras-tangible-altura", altura: document.documentElement.scrollHeight }, "*"); } catch (e) {}
+  }
+  if (window.parent !== window) {
+    if (window.ResizeObserver) new ResizeObserver(avisarAltura).observe(root);
+    window.addEventListener("load", avisarAltura);
+  }
+})();
+</script>
+</body>
+</html>
